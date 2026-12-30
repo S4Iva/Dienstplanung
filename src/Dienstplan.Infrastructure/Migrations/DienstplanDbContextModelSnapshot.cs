@@ -111,6 +111,10 @@ namespace Dienstplan.Infrastructure.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Benutzername")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("BestaetigteAusnahmen")
                         .HasMaxLength(1000)
                         .HasColumnType("TEXT");

@@ -147,5 +147,6 @@ Tests → Domain, Planning, Application, Infrastructure
 - 2026-12-30 – UI-Fixes abgeschlossen: Abwesenheitenfilter, Feiertagsübersicht, Dienstsaldo-Hinweise, Jahresstatistik, Protokollfilter und Einstellungen; Migrationstest für `ErfahrungAufbewahrung`; Windows-Smoke-Test aller 10 Seiten; 157 Tests grün; Installer 1.2.0 erstellt
 - 2026-12-30 – UI-035 abgeschlossen (vollständige verständliche Regelübersicht); Build 157/157 grün, Setup 1.2.0 in Projekt und Downloads, Programmordner aktualisiert
 - 2026-12-30 – Anmeldung: Emilie/Admin (Initialpasswort 12345678), Planer-Rolle, Benutzerverwaltung in Einstellungen, PBKDF2-SHA256, Migration `Benutzer`. Build 161/161 Tests grün
+- 2026-12-30 – Sichtbarer angemeldeter Benutzer und Abmelden-Button in der Sidebar; aktive Benutzername auch in Fehlerlog und Änderungsprotokoll
 - 2026-12-30 – Loginfix: `ShutdownMode=OnExplicitShutdown`, Login-Fenster läuft vor dem Hauptfenster; Windows-Smoke-Test Emilie/12345678: Hauptfenster mit 10 Admin-Seiten, kein Fehlerlog
 - 2026-12-30 – Gemeinsame Jahresauswahl auf 2024–2035 erweitert (Monatsplanung, Kalender, Feiertage, Statistik, Abwesenheitsfilter); Programmordner aktualisiert

@@ -44,7 +44,7 @@ dotnet test                                   # alle Tests
 dotnet run --project src/Dienstplan.WPF       # Anwendung starten
 ./build/release.ps1                           # Tests + Release-Publish (+ Installer, falls Inno Setup 6 vorhanden)
 ```
-Ergebnis: `artifacts/publish/win-x64/Dienstplan.exe` (self-contained) und `artifacts/installer/Dienstplan-Setup-1.3.0.exe`.
+Ergebnis: `artifacts/publish/win-x64/Dienstplan.exe` (self-contained) und `artifacts/installer/Dienstplan-Setup-1.3.1.exe`.
 
 Unter Linux/WSL lässt sich alles bauen und testen (`EnableWindowsTargeting`), die Oberfläche läuft nur unter Windows.
 

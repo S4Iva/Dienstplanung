@@ -116,6 +116,7 @@ public class DienstplanDbContext(DbContextOptions<DienstplanDbContext> options) 
             e.Property(c => c.Begruendung).HasMaxLength(1000);
             e.Property(c => c.Regelwarnungen).HasMaxLength(4000);
             e.Property(c => c.BestaetigteAusnahmen).HasMaxLength(1000);
+            e.Property(c => c.Benutzername).HasMaxLength(50);
             e.HasOne(c => c.Duty).WithMany().HasForeignKey(c => c.DutyId).OnDelete(DeleteBehavior.SetNull);
             e.HasIndex(c => c.Datum);
         });

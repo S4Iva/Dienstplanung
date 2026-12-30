@@ -58,6 +58,7 @@ public partial class App : System.Windows.Application
                 Shutdown(0);
                 return;
             }
+            FehlerProtokoll.AktiverBenutzer = _services.GetRequiredService<AktuelleSitzung>().AktuellerBenutzer?.Benutzername;
 
             var fenster = _services.GetRequiredService<MainWindow>();
             MainWindow = fenster;
@@ -65,10 +66,12 @@ public partial class App : System.Windows.Application
             var navigator = _services.GetRequiredService<Navigator>();
             navigator.AbmeldenAngefordert += () =>
             {
+                FehlerProtokoll.AktiverBenutzer = null;
                 fenster.Hide();
                 var login = _services!.GetRequiredService<LoginWindow>();
                 if (login.ShowDialog() == true)
                 {
+                    FehlerProtokoll.AktiverBenutzer = _services.GetRequiredService<AktuelleSitzung>().AktuellerBenutzer?.Benutzername;
                     if (fenster.DataContext is MainViewModel vm)
                         vm.AktualisiereSeiten(_services.GetRequiredService<AktuelleSitzung>());
                     fenster.Show();

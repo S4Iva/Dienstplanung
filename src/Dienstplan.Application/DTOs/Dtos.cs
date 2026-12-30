@@ -178,7 +178,7 @@ public sealed record TauschVorschlagDto(int ZielDutyId, int GegenDutyId, DateOnl
 
 public sealed record ChangeLogDto(
     int Id, DateTime Datum, DateOnly? DienstDatum, Diensttyp? DienstTyp, string? AltePerson, string? NeuePerson,
-    AenderungsAktion Aktion, string? Begruendung, string? Regelwarnungen, string? BestaetigteAusnahmen)
+    AenderungsAktion Aktion, string? Begruendung, string? Regelwarnungen, string? BestaetigteAusnahmen, string? Benutzername)
 {
     public string AktionText => Texte.Aktion(Aktion);
     public string DienstText => DienstDatum is { } d ? $"{Texte.Datum(d)} {Texte.Diensttyp(DienstTyp ?? Diensttyp.Gyn)}" : "–";
@@ -188,7 +188,7 @@ public sealed record ChangeLogDto(
         ? d.ToString("MM/yyyy", Texte.Kultur)
         : Begruendung is not null && System.Text.RegularExpressions.Regex.Match(Begruendung, @"Monatsplan (\d{2}/\d{4})") is { Success: true } m ? m.Groups[1].Value : "–";
 
-    public string Suchtext => $"{AktionText} {DienstText} {MonatText} {AltePerson} {NeuePerson} {Begruendung} {Regelwarnungen} {BestaetigteAusnahmen}";
+    public string Suchtext => $"{AktionText} {DienstText} {MonatText} {AltePerson} {NeuePerson} {Begruendung} {Regelwarnungen} {BestaetigteAusnahmen} {Benutzername}";
     public override string ToString() => $"{Datum:dd.MM.yyyy HH:mm} {AktionText} {DienstText}";
 }
 

@@ -37,7 +37,7 @@ public sealed class AuswertungService(
         return (await protokoll.GetAllAsync(ct: ct))
             .OrderByDescending(c => c.Datum).ThenByDescending(c => c.Id)
             .Select(c => new ChangeLogDto(c.Id, c.Datum, c.Duty?.Datum, c.Duty?.Diensttyp, K(c.AltePersonId), K(c.NeuePersonId),
-                c.Aktion, c.Begruendung, c.Regelwarnungen, c.BestaetigteAusnahmen))
+                c.Aktion, c.Begruendung, c.Regelwarnungen, c.BestaetigteAusnahmen, c.Benutzername))
             .ToList();
     }
 

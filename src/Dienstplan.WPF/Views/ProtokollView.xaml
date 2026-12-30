@@ -24,6 +24,7 @@
         <DataGrid ItemsSource="{Binding Eintraege}" SelectedItem="{Binding Ausgewaehlt}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Zeitpunkt" Binding="{Binding Datum, StringFormat=dd.MM.yyyy HH:mm}" />
+                <DataGridTextColumn Header="Benutzer" Binding="{Binding Benutzername}" />
                 <DataGridTextColumn Header="Aktion" Binding="{Binding AktionText}" />
                 <DataGridTextColumn Header="Dienst" Binding="{Binding DienstText}" />
                 <DataGridTextColumn Header="Alt" Binding="{Binding AltePerson}" />

@@ -19,8 +19,10 @@ public sealed class DienstplanService(
     SaldoService saldo,
     IFeiertagsZuteilungRepository feiertagsZuteilungen,
     IZeitgeber uhr,
+    AktuelleSitzung sitzung,
     MonatsPlaner planer)
 {
+    private string? AktiverBenutzer => sitzung.AktuellerBenutzer?.Benutzername;
     /// <param name="mitKonflikten">Bestehende Dienste gegen alle harten Regeln prüfen und Konflikte markieren (UI-001).</param>
     public async Task<MonatsplanDto> LadeMonatAsync(int jahr, int monat, bool mitKonflikten = false, CancellationToken ct = default)
     {
@@ -179,6 +181,7 @@ public sealed class DienstplanService(
 
         var protokoll = new ChangeLog
         {
+            Benutzername = AktiverBenutzer,
             Datum = uhr.Jetzt,
             Aktion = AenderungsAktion.Generiert,
             Begruendung = $"Monatsplan {monat:00}/{jahr} generiert ({Texte.Zeitraum(monatsStart, monatsEnde)}, {ergebnis.Dienste.Count} Dienste, Seed {wirksamerSeed})"
@@ -209,7 +212,7 @@ public sealed class DienstplanService(
             return ServiceErgebnis.Ok("Der Plan ist bereits freigegeben.");
 
         await plaene.SetzeStatusAsync(version.Id, PlanStatus.Freigegeben,
-            new ChangeLog { Datum = uhr.Jetzt, Aktion = AenderungsAktion.Freigegeben, Begruendung = $"Monatsplan {monat:00}/{jahr} freigegeben, Dienstsaldo festgeschrieben" }, ct);
+            new ChangeLog { Datum = uhr.Jetzt, Benutzername = AktiverBenutzer, Aktion = AenderungsAktion.Freigegeben, Begruendung = $"Monatsplan {monat:00}/{jahr} freigegeben, Dienstsaldo festgeschrieben" }, ct);
         await saldo.FestschreibenAsync(jahr, monat, ct);
         return ServiceErgebnis.Ok("Plan freigegeben, Dienstsaldo festgeschrieben.");
     }
@@ -359,6 +362,7 @@ public sealed class DienstplanService(
 
         var log = new ChangeLog
         {
+            Benutzername = AktiverBenutzer,
             Datum = uhr.Jetzt,
             DutyId = duty.Id,
             AltePersonId = alt,
@@ -438,8 +442,8 @@ public sealed class DienstplanService(
         var aktion = AenderungsAktion.Getauscht;
         var logs = new[]
         {
-            new ChangeLog { Datum = uhr.Jetzt, DutyId = a.Id, AltePersonId = pa, NeuePersonId = pb, Aktion = aktion, Begruendung = TauschText(begruendung, b), Regelwarnungen = text, BestaetigteAusnahmen = ausnahmen },
-            new ChangeLog { Datum = uhr.Jetzt, DutyId = b.Id, AltePersonId = pb, NeuePersonId = pa, Aktion = aktion, Begruendung = TauschText(begruendung, a), Regelwarnungen = text, BestaetigteAusnahmen = ausnahmen },
+            new ChangeLog { Datum = uhr.Jetzt, Benutzername = AktiverBenutzer, DutyId = a.Id, AltePersonId = pa, NeuePersonId = pb, Aktion = aktion, Begruendung = TauschText(begruendung, b), Regelwarnungen = text, BestaetigteAusnahmen = ausnahmen },
+            new ChangeLog { Datum = uhr.Jetzt, Benutzername = AktiverBenutzer, DutyId = b.Id, AltePersonId = pb, NeuePersonId = pa, Aktion = aktion, Begruendung = TauschText(begruendung, a), Regelwarnungen = text, BestaetigteAusnahmen = ausnahmen },
         };
 
         await plaene.SpeichereAenderungenAsync([a, b], logs, ausfallEintrag is null ? null : [ausfallEintrag], ct);

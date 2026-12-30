@@ -3,6 +3,8 @@ namespace Dienstplan.WPF.Services;
 /// <summary>Schreibt unerwartete Fehler in eine lokale Logdatei (Pfad wird beim Programmstart gesetzt).</summary>
 public static class FehlerProtokoll
 {
+    public static string? AktiverBenutzer { get; set; }
+
     public static string Pfad { get; set; } = Path.Combine(
         Environment.GetEnvironmentVariable("DIENSTPLAN_DATEN") is { Length: > 0 } eigen
             ? eigen
@@ -15,7 +17,8 @@ public static class FehlerProtokoll
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Pfad)!);
-            File.AppendAllText(Pfad, $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {ex}{Environment.NewLine}{Environment.NewLine}");
+            var benutzer = string.IsNullOrWhiteSpace(AktiverBenutzer) ? "nicht angemeldet" : AktiverBenutzer;
+            File.AppendAllText(Pfad, $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] Benutzer={benutzer} {ex}{Environment.NewLine}{Environment.NewLine}");
         }
         catch (IOException)
         {

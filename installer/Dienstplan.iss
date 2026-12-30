@@ -2,7 +2,7 @@
 ; Erstellen: build\release.ps1 ausführen (publiziert und kompiliert dieses Skript).
 
 #define AppName "Dienstplan"
-#define AppVersion "1.3.0"
+#define AppVersion "1.3.1"
 #define AppPublisher "Dienstplanung Gyn / Geburtshilfe"
 #define AppExe "Dienstplan.exe"
 #define PublishDir "..\artifacts\publish\win-x64"

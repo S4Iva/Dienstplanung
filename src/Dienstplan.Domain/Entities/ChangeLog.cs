@@ -14,4 +14,5 @@ public class ChangeLog
     public string? Begruendung { get; set; }
     public string? Regelwarnungen { get; set; }
     public string? BestaetigteAusnahmen { get; set; }
+    public string? Benutzername { get; set; }
 }
