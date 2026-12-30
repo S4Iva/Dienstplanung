@@ -2,6 +2,7 @@
 
 ## Umsetzungsstand 30.12.2026
 - **Nachbesserung 30.12.2026 – Anmeldung:** Login beim Start, Rollenfilter, Benutzerverwaltung in Einstellungen, eigene/fremde Passwortänderung, Emilie/12345678 als Default-Admin. 161/161 Tests grün.
+- **Nachbesserung 30.12.2026 – Loginfix:** Das Programm bleibt nach erfolgreichem Emilie/12345678-Login geöffnet, da die Anwendung explizit statt beim Schließen des Login-Fensters beendet wird. Windows-Smoke-Test: Hauptfenster mit 10 Admin-Seiten, kein Fehlerlog.
 - **Abschlussstand:** Die bisher offene Oberflächenanpassung der sechs Kernseiten ist umgesetzt. Migrationstest und Windows-Smoke-Test aller 10 Seiten abgeschlossen. Build und 157/157 Tests grün.
 - **Offen:** Fachliche manuelle Abnahme, Code-Signing, gegebenenfalls UI-035 (Fehlende Regeltexte) gemäß Rest der Befundliste.
 - **Nachbesserung 30.12.2026:** UI-035 behoben – Einstellungen nennen jetzt harte/weiche Regeln, Erfahrung, Ruhezeit, 2-Tage-Takt, Feiertage und Abwesenheiten. UI-036 ist als Erststart-Sicherung rückwirkend nicht angelegt worden.
