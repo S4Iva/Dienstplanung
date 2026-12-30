@@ -25,7 +25,7 @@ public static class SaldoRechner
         for (var t = 1; t <= tage; t++)
         {
             var d = new DateOnly(jahr, monat, t);
-            if (p.IstBeschaeftigtAm(d) && !abwesend(d))
+            if (p.IstBeschaeftigtAm(d) && p.KannAn(d) && !abwesend(d))
                 verfuegbar++;
         }
         return verfuegbar;

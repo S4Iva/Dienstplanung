@@ -19,6 +19,7 @@ public sealed record KandidatenErgebnis(
     {
         RegelCode.Inaktiv => "deaktiviert",
         RegelCode.Beschaeftigung => "nicht beschäftigt",
+        RegelCode.Wochentag => "Wochentagsregel",
         RegelCode.Qualifikation => "nicht qualifiziert",
         RegelCode.Urlaub => "Urlaub",
         RegelCode.Ausfall => "Ausfall",

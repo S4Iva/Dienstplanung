@@ -53,6 +53,45 @@
                     <TextBlock Text="Erfahrung" Style="{StaticResource Feldname}" />
                     <CheckBox Content="Erfahren in Gyn" IsChecked="{Binding ErfahrenGyn}" />
                     <CheckBox Content="Erfahren in Geburtshilfe" IsChecked="{Binding ErfahrenGeburtshilfe}" />
+                    <TextBlock Text="Wochentagsregel" Style="{StaticResource Feldname}" />
+                    <TextBlock Text="Markiert = kann arbeiten · nicht markiert = kann nicht arbeiten" Style="{StaticResource Hinweis}" Margin="0,0,0,6" />
+                    <WrapPanel Margin="0,0,0,8">
+                        <ToggleButton Content="MO" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannMontags}" AutomationProperties.Name="Montag verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                        <ToggleButton Content="DI" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannDienstags}" AutomationProperties.Name="Dienstag verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                        <ToggleButton Content="MI" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannMittwochs}" AutomationProperties.Name="Mittwoch verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                        <ToggleButton Content="DO" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannDonnerstags}" AutomationProperties.Name="Donnerstag verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                        <ToggleButton Content="FR" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannFreitags}" AutomationProperties.Name="Freitag verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                        <ToggleButton Content="SA" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannSamstags}" AutomationProperties.Name="Samstag verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                        <ToggleButton Content="SO" Style="{StaticResource WochentagToggle}" IsChecked="{Binding KannSonntags}" AutomationProperties.Name="Sonntag verfügbar" Width="38" Height="38" Margin="0,0,4,4">
+                            <ToggleButton.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="19" /></Style>
+                            </ToggleButton.Resources>
+                        </ToggleButton>
+                    </WrapPanel>
                     <TextBlock Text="Name (optional)" Style="{StaticResource Feldname}" />
                     <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" AutomationProperties.Name="Name" />
                     <TextBlock Text="Bemerkung (optional)" Style="{StaticResource Feldname}" />

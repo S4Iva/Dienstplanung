@@ -42,6 +42,13 @@ public partial class PersonenViewModel(PersonService service, DienstplanService 
     [ObservableProperty] private bool _erfahrenGyn;
     [ObservableProperty] private bool _erfahrenGeburtshilfe;
     [ObservableProperty] private bool _aktiv = true;
+    [ObservableProperty] private bool _kannMontags = true;
+    [ObservableProperty] private bool _kannDienstags = true;
+    [ObservableProperty] private bool _kannMittwochs = true;
+    [ObservableProperty] private bool _kannDonnerstags = true;
+    [ObservableProperty] private bool _kannFreitags = true;
+    [ObservableProperty] private bool _kannSamstags = true;
+    [ObservableProperty] private bool _kannSonntags = true;
     [ObservableProperty] private DateTime? _eintrittsdatum;
     [ObservableProperty] private DateTime? _austrittsdatum;
     [ObservableProperty] private string? _datumsFehler;
@@ -56,10 +63,12 @@ public partial class PersonenViewModel(PersonService service, DienstplanService 
     private bool _wechsleGerade;
 
     private sealed record PersonFormular(
-        int Id, string Kuerzel, string? Name, string? Bemerkung, string Pensum, bool Gyn, bool Gh, bool ErfGyn, bool ErfGh, bool Aktiv, DateTime? Ein, DateTime? Aus);
+        int Id, string Kuerzel, string? Name, string? Bemerkung, string Pensum, bool Gyn, bool Gh, bool ErfGyn, bool ErfGh, bool Aktiv,
+        bool Mo, bool Di, bool Mi, bool Do, bool Fr, bool Sa, bool So, DateTime? Ein, DateTime? Aus);
 
     private PersonFormular Formular() => new(Id, Kuerzel.Trim(), Leer(Name), Leer(Bemerkung), PensumText.Trim(), KannGyn, KannGeburtshilfe,
-        ErfahrenGyn, ErfahrenGeburtshilfe, Aktiv, Eintrittsdatum, Austrittsdatum);
+        ErfahrenGyn, ErfahrenGeburtshilfe, Aktiv, KannMontags, KannDienstags, KannMittwochs, KannDonnerstags, KannFreitags, KannSamstags, KannSonntags,
+        Eintrittsdatum, Austrittsdatum);
 
     private static string? Leer(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
@@ -133,6 +142,13 @@ public partial class PersonenViewModel(PersonService service, DienstplanService 
         ErfahrenGyn = value.ErfahrenGyn;
         ErfahrenGeburtshilfe = value.ErfahrenGeburtshilfe;
         Aktiv = value.Aktiv;
+        KannMontags = value.KannMontags;
+        KannDienstags = value.KannDienstags;
+        KannMittwochs = value.KannMittwochs;
+        KannDonnerstags = value.KannDonnerstags;
+        KannFreitags = value.KannFreitags;
+        KannSamstags = value.KannSamstags;
+        KannSonntags = value.KannSonntags;
         Eintrittsdatum = value.Eintrittsdatum?.ToDateTime(TimeOnly.MinValue);
         Austrittsdatum = value.Austrittsdatum?.ToDateTime(TimeOnly.MinValue);
         _geladen = Formular();
@@ -178,6 +194,7 @@ public partial class PersonenViewModel(PersonService service, DienstplanService 
         KannGyn = KannGeburtshilfe = true;
         ErfahrenGyn = ErfahrenGeburtshilfe = false;
         Aktiv = true;
+        KannMontags = KannDienstags = KannMittwochs = KannDonnerstags = KannFreitags = KannSamstags = KannSonntags = true;
         Eintrittsdatum = Austrittsdatum = null;
         _geladen = Formular();
         OnPropertyChanged(nameof(FormularTitel));
@@ -211,6 +228,8 @@ public partial class PersonenViewModel(PersonService service, DienstplanService 
         {
             Id = Id, Kuerzel = Kuerzel, Name = Name, Bemerkung = Bemerkung, PensumProzent = pensum,
             KannGyn = KannGyn, KannGeburtshilfe = KannGeburtshilfe, ErfahrenGyn = ErfahrenGyn, ErfahrenGeburtshilfe = ErfahrenGeburtshilfe, Aktiv = Aktiv,
+            KannMontags = KannMontags, KannDienstags = KannDienstags, KannMittwochs = KannMittwochs, KannDonnerstags = KannDonnerstags,
+            KannFreitags = KannFreitags, KannSamstags = KannSamstags, KannSonntags = KannSonntags,
             Eintrittsdatum = Eintrittsdatum is { } ein ? DateOnly.FromDateTime(ein) : null,
             Austrittsdatum = Austrittsdatum is { } aus ? DateOnly.FromDateTime(aus) : null,
         };

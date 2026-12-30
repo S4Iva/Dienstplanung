@@ -23,6 +23,9 @@ public static class HarteRegeln
         if (!person.IstBeschaeftigtAm(datum))
             v.Add(new(RegelCode.Beschaeftigung, RegelSchwere.Hart, $"{person.Kuerzel} ist am {datum:dd.MM.yyyy} nicht beschäftigt (Eintritt/Austritt)."));
 
+        if (!person.KannAn(datum))
+            v.Add(new(RegelCode.Wochentag, RegelSchwere.Hart, $"{person.Kuerzel} ist am {datum:dd.MM.yyyy} laut Wochentagsregel nicht verfügbar."));
+
         if (!person.IstQualifiziert(slot.Typ))
             v.Add(new(RegelCode.Qualifikation, RegelSchwere.Hart, $"{person.Kuerzel} ist nicht für {Anzeige.Typ(slot.Typ)} qualifiziert."));
 

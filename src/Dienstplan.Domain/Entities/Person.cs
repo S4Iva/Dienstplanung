@@ -32,6 +32,15 @@ public class Person
 
     public bool Aktiv { get; set; } = true;
 
+    /// <summary>Wochentagsverfügbarkeit: true = kann an diesem Tag eingeplant werden.</summary>
+    public bool KannMontags { get; set; } = true;
+    public bool KannDienstags { get; set; } = true;
+    public bool KannMittwochs { get; set; } = true;
+    public bool KannDonnerstags { get; set; } = true;
+    public bool KannFreitags { get; set; } = true;
+    public bool KannSamstags { get; set; } = true;
+    public bool KannSonntags { get; set; } = true;
+
     /// <summary>§31.3: Zeitpunkt der Deaktivierung; Grundlage der Löschfrist (1 Jahr).</summary>
     public DateOnly? DeaktiviertAm { get; set; }
 
@@ -43,6 +52,18 @@ public class Person
 
     public bool IstBeschaeftigtAm(DateOnly datum) =>
         (Eintrittsdatum is null || datum >= Eintrittsdatum) && (Austrittsdatum is null || datum <= Austrittsdatum);
+
+    public bool KannAn(DateOnly datum) => datum.DayOfWeek switch
+    {
+        DayOfWeek.Monday => KannMontags,
+        DayOfWeek.Tuesday => KannDienstags,
+        DayOfWeek.Wednesday => KannMittwochs,
+        DayOfWeek.Thursday => KannDonnerstags,
+        DayOfWeek.Friday => KannFreitags,
+        DayOfWeek.Saturday => KannSamstags,
+        DayOfWeek.Sunday => KannSonntags,
+        _ => false,
+    };
 
     /// <summary>§31.3: Deaktiviert oder bereits ausgetreten – wird in Listen und Auswahlfeldern ausgeblendet.</summary>
     public bool IstEhemalig(DateOnly heute) => !Aktiv || Austrittsdatum < heute;
@@ -81,6 +102,8 @@ public class Person
             fehler.Add("Mindestens eine Qualifikation (Gyn oder Geburtshilfe) muss vorhanden sein.");
         if (PensumProzent is < 1 or > 100)
             fehler.Add("Das Pensum muss zwischen 1 und 100 Prozent liegen.");
+        if (!KannMontags && !KannDienstags && !KannMittwochs && !KannDonnerstags && !KannFreitags && !KannSamstags && !KannSonntags)
+            fehler.Add("Mindestens ein Wochentag muss für Einsätze ausgewählt sein.");
         if (Name is { Length: > MaxLaengeName })
             fehler.Add($"Der Name darf höchstens {MaxLaengeName} Zeichen lang sein.");
         if (Bemerkung is { Length: > MaxLaengeBemerkung })

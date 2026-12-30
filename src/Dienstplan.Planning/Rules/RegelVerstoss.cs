@@ -4,6 +4,7 @@ public enum RegelCode
 {
     Inaktiv,
     Beschaeftigung,
+    Wochentag,
     Qualifikation,
     Urlaub,
     Ausfall,

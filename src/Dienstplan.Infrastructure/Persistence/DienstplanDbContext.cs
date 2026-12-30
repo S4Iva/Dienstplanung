@@ -35,6 +35,13 @@ public class DienstplanDbContext(DbContextOptions<DienstplanDbContext> options) 
             e.HasIndex(p => p.Kuerzel).IsUnique();
             e.Property(p => p.Name).HasMaxLength(Person.MaxLaengeName);
             e.Property(p => p.Bemerkung).HasMaxLength(Person.MaxLaengeBemerkung);
+            e.Property(p => p.KannMontags).HasDefaultValue(true);
+            e.Property(p => p.KannDienstags).HasDefaultValue(true);
+            e.Property(p => p.KannMittwochs).HasDefaultValue(true);
+            e.Property(p => p.KannDonnerstags).HasDefaultValue(true);
+            e.Property(p => p.KannFreitags).HasDefaultValue(true);
+            e.Property(p => p.KannSamstags).HasDefaultValue(true);
+            e.Property(p => p.KannSonntags).HasDefaultValue(true);
             e.HasIndex(p => p.Aktiv);
             e.ToTable(t => t.HasCheckConstraint("CK_Person_Qualifikation", "KannGyn = 1 OR KannGeburtshilfe = 1"));
             e.Ignore(p => p.Monatsmaximum);

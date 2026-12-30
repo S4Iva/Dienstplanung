@@ -337,6 +337,41 @@ namespace Dienstplan.Infrastructure.Migrations
                     b.Property<bool>("KannGyn")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("KannMontags")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("KannDienstags")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("KannMittwochs")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("KannDonnerstags")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("KannFreitags")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("KannSamstags")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("KannSonntags")
+                        .ValueGeneratedNever()
+                        .HasDefaultValue(true)
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Kuerzel")
                         .IsRequired()
                         .HasMaxLength(20)
