@@ -1,0 +1,178 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="clr-namespace:Dienstplan.WPF.Converters">
+
+    <SolidColorBrush x:Key="Primaer" Color="#1F4E78" />
+    <SolidColorBrush x:Key="PrimaerHell" Color="#2E75B6" />
+    <SolidColorBrush x:Key="Hintergrund" Color="#F4F6F9" />
+    <SolidColorBrush x:Key="Rahmen" Color="#D0D7E2" />
+    <SolidColorBrush x:Key="Fehler" Color="#C00000" />
+    <SolidColorBrush x:Key="Warnung" Color="#9C5700" />
+    <SolidColorBrush x:Key="WochenendFarbe" Color="#DDEBF7" />
+    <SolidColorBrush x:Key="FeiertagFarbe" Color="#FFF2CC" />
+    <SolidColorBrush x:Key="OffenFarbe" Color="#F8CBAD" />
+    <SolidColorBrush x:Key="ManuellFarbe" Color="#E2D5F3" />
+    <SolidColorBrush x:Key="KonfliktFarbe" Color="#FF9E9E" />
+    <!-- UI-033: Hinweistexte mit Kontrast ≥ 4,5:1 auf Weiß und hellen Hintergründen -->
+    <SolidColorBrush x:Key="Hinweistext" Color="#595959" />
+
+    <conv:BoolZuSichtbarkeit x:Key="BoolZuSichtbarkeit" />
+    <conv:BoolZuSichtbarkeit x:Key="BoolZuSichtbarkeitUmgekehrt" Umkehren="True" />
+    <conv:AnzahlZuSichtbarkeit x:Key="AnzahlZuSichtbarkeit" />
+    <conv:AnzahlZuSichtbarkeit x:Key="AnzahlZuSichtbarkeitUmgekehrt" Umkehren="True" />
+    <conv:NullZuSichtbarkeit x:Key="NullZuSichtbarkeit" />
+    <conv:NullZuSichtbarkeit x:Key="NullZuSichtbarkeitUmgekehrt" Umkehren="True" />
+    <conv:TagZuHintergrund x:Key="TagZuHintergrund" />
+    <conv:DienstZuHintergrund x:Key="DienstZuHintergrund" />
+    <conv:TextZuPinsel x:Key="TextZuPinsel" />
+    <conv:KalenderTagZuHintergrund x:Key="KalenderTagZuHintergrund" />
+    <conv:KalenderTagZuRahmen x:Key="KalenderTagZuRahmen" />
+    <conv:KalenderTagZuRahmenDicke x:Key="KalenderTagZuRahmenDicke" />
+    <conv:MeldungZuHintergrund x:Key="MeldungZuHintergrund" />
+    <conv:MeldungZuRahmen x:Key="MeldungZuRahmen" />
+
+    <Style TargetType="Window">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style x:Key="SeitenTitel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Primaer}" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
+    <Style x:Key="Abschnitt" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,8,0,6" />
+    </Style>
+
+    <Style x:Key="Karte" TargetType="Border">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="{StaticResource Rahmen}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Margin" Value="0,0,12,12" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="MinWidth" Value="80" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="{StaticResource Rahmen}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <!-- UI-025: Tooltips erklären auch bei deaktivierten Schaltflächen, warum sie nicht verfügbar sind. -->
+        <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+    </Style>
+
+    <Style x:Key="PrimaerButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource PrimaerHell}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderBrush" Value="{StaticResource Primaer}" />
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Padding" Value="4,3" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="Padding" Value="4,3" />
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="Margin" Value="0,2,0,6" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Feldname" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#444" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="#E5E9F0" />
+        <Setter Property="BorderBrush" Value="{StaticResource Rahmen}" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="RowHeaderWidth" Value="0" />
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource Primaer}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Padding" Value="8,5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <!-- Spaltentooltip: an der Spalte über ToolTipService.ToolTip gesetzt -->
+        <Setter Property="ToolTip" Value="{Binding Column.(ToolTipService.ToolTip), RelativeSource={RelativeSource Self}}" />
+    </Style>
+
+    <Style x:Key="Hinweis" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Hinweistext}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="Leerzustand" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Hinweistext}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="8,16" />
+    </Style>
+
+    <Style x:Key="LinkButton" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaerHell}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <TextBlock x:Name="Text" TextDecorations="Underline" TextWrapping="Wrap">
+                        <ContentPresenter />
+                    </TextBlock>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Text" Property="Background" Value="#DDEBF7" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="FehlerText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Fehler}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="WarnText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Warnung}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <DataTemplate x:Key="BalkenVorlage">
+        <Grid Margin="0,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="70" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Kuerzel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Rectangle Grid.Column="1" Height="16" Width="{Binding Breite}" Fill="{Binding Farbe, Converter={StaticResource TextZuPinsel}}" RadiusX="2" RadiusY="2" />
+            <TextBlock Grid.Column="2" Text="{Binding Wert}" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="#444" />
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

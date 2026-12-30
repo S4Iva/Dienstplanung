@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Dienstplan</AssemblyName>
+    <RootNamespace>Dienstplan.WPF</RootNamespace>
+    <AssemblyTitle>Dienstplanung Gyn / Geburtshilfe</AssemblyTitle>
+    <NeutralLanguage>de-DE</NeutralLanguage>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <ApplicationIcon>Resources\Dienstplan.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Dienstplan.ico" />
+    <None Remove="Resources\Dienstplan.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dienstplan.Application\Dienstplan.Application.csproj" />
+    <ProjectReference Include="..\Dienstplan.Infrastructure\Dienstplan.Infrastructure.csproj" />
+    <ProjectReference Include="..\Dienstplan.Presentation\Dienstplan.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+</Project>

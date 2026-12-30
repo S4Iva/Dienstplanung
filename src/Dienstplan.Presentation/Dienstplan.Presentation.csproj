@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ViewModels ohne WPF-Abhängigkeit: unter Linux testbar (UI-023, UI-034). Namespaces bleiben Dienstplan.WPF.*. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Dienstplan.WPF</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dienstplan.Application\Dienstplan.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dienstplan.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,122 @@
+<Window x:Class="Dienstplan.WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:h="clr-namespace:Dienstplan.WPF.Hilfen"
+        Title="Dienstplanung – Gynäkologie &amp; Geburtshilfe"
+        Width="1350" Height="860" MinWidth="1000" MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Resources/Dienstplan.ico"
+        Background="{StaticResource Hintergrund}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Background="{StaticResource Primaer}">
+            <StackPanel DockPanel.Dock="Top" Margin="16,18,16,18">
+                <TextBlock Text="Dienstplan" Foreground="White" FontSize="22" FontWeight="Bold" />
+                <TextBlock Text="Gyn · Geburtshilfe" Foreground="#DCE6F2" />
+            </StackPanel>
+            <ListBox ItemsSource="{Binding Seiten}" SelectedItem="{Binding AktuelleSeite}"
+                     Background="Transparent" BorderThickness="0" Foreground="White"
+                     AutomationProperties.Name="Navigation"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="16,10" />
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Titel}" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Rahmen" Background="Transparent" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Rahmen" Property="Background" Value="#2A5F8F" />
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Rahmen" Property="Background" Value="#2E75B6" />
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <Setter TargetName="Rahmen" Property="BorderBrush" Value="White" />
+                                            <Setter TargetName="Rahmen" Property="BorderThickness" Value="1" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <h:DekoSymbol Text="{Binding Symbol}" FontFamily="Segoe MDL2 Assets" Width="26" VerticalAlignment="Center" Foreground="White" />
+                            <TextBlock Text="{Binding Titel}" Foreground="White" FontSize="14" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1">
+            <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource Rahmen}" BorderThickness="0,1,0,0" Padding="12,4">
+                <DockPanel>
+                    <ProgressBar DockPanel.Dock="Right" Width="120" Height="10" IsIndeterminate="True" AutomationProperties.Name="Ladeanzeige"
+                                 Visibility="{Binding AktuelleSeite.IstBeschaeftigt, Converter={StaticResource BoolZuSichtbarkeit}}" />
+                    <TextBlock Text="{Binding AktuelleSeite.StatusMeldung}" Foreground="#444" AutomationProperties.Name="Statuszeile" />
+                </DockPanel>
+            </Border>
+
+            <!-- UI-011: einheitliche Rückmeldung oberhalb des Seiteninhalts -->
+            <Border DockPanel.Dock="Top" Margin="20,10,16,0" Padding="12,8" CornerRadius="4" BorderThickness="1"
+                    AutomationProperties.Name="Rückmeldung"
+                    Visibility="{Binding AktuelleSeite.Rueckmeldung, Converter={StaticResource NullZuSichtbarkeit}}"
+                    Background="{Binding AktuelleSeite.Rueckmeldung.Art, Converter={StaticResource MeldungZuHintergrund}}"
+                    BorderBrush="{Binding AktuelleSeite.Rueckmeldung.Art, Converter={StaticResource MeldungZuRahmen}}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="✕" MinWidth="0" Padding="6,0" Margin="8,0,0,0" VerticalAlignment="Top"
+                            Background="Transparent" BorderThickness="0" ToolTip="Meldung schließen" AutomationProperties.Name="Meldung schließen"
+                            Command="{Binding AktuelleSeite.RueckmeldungSchliessenCommand}" />
+                    <TextBlock Text="{Binding AktuelleSeite.Rueckmeldung}" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="#1F1F1F" />
+                </DockPanel>
+            </Border>
+
+            <Grid>
+                <ContentControl Content="{Binding AktuelleSeite}" Margin="20,12,8,8" Focusable="False" />
+                <!-- UI-011: Während laufender Aktionen ist die Seite gesperrt und zeigt, was passiert. -->
+                <Border Background="#99FFFFFF" Visibility="{Binding AktuelleSeite.IstBeschaeftigt, Converter={StaticResource BoolZuSichtbarkeit}}">
+                    <Border.Style>
+                        <!-- Sperrt sofort, wird aber erst nach 0,3 s sichtbar (kein Flackern bei kurzen Ladevorgängen). -->
+                        <Style TargetType="Border">
+                            <Setter Property="Opacity" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding AktuelleSeite.IstBeschaeftigt}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard x:Name="Einblenden">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" BeginTime="0:0:0.3" Duration="0:0:0.15" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <StopStoryboard BeginStoryboardName="Einblenden" />
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Border Background="White" BorderBrush="{StaticResource Rahmen}" BorderThickness="1" CornerRadius="6" Padding="24,14"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="{Binding AktuelleSeite.BeschaeftigtText}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            <ProgressBar IsIndeterminate="True" Height="6" Width="220" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</Window>

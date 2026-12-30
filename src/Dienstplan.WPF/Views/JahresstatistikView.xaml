@@ -1,0 +1,60 @@
+<UserControl x:Class="Dienstplan.WPF.Views.JahresstatistikView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Dienstplan.WPF.ViewModels;assembly=Dienstplan.Presentation">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Jahresstatistik" Style="{StaticResource SeitenTitel}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Jahr:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ComboBox Width="90" ItemsSource="{x:Static vm:SeitenViewModel.Jahre}" SelectedItem="{Binding Jahr}" Margin="0,0,12,0" VerticalAlignment="Center" />
+            <CheckBox Content="Ehemalige anzeigen" IsChecked="{Binding EhemaligeAnzeigen}" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button Content="Jahr nach Excel exportieren" Command="{Binding ExportierenCommand}" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding DurchschnittText}" Style="{StaticResource WarnText}" Margin="0,0,0,6" />
+        <TabControl>
+            <TabItem Header="Tabelle">
+                <DataGrid ItemsSource="{Binding Statistik}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kürzel" Binding="{Binding S.Kuerzel}" />
+                        <DataGridTextColumn Header="Pensum" Binding="{Binding S.PensumProzent, StringFormat={}{0} %}" />
+                        <DataGridTextColumn Header="Gesamt" Binding="{Binding S.Gesamt}" />
+                        <DataGridTextColumn Header="Gyn" Binding="{Binding S.Gyn}" />
+                        <DataGridTextColumn Header="Geburtshilfe" Binding="{Binding S.Geburtshilfe}" />
+                        <DataGridTextColumn Header="Jan" Binding="{Binding S.ProMonat[0]}" />
+                        <DataGridTextColumn Header="Feb" Binding="{Binding S.ProMonat[1]}" />
+                        <DataGridTextColumn Header="Mär" Binding="{Binding S.ProMonat[2]}" />
+                        <DataGridTextColumn Header="Apr" Binding="{Binding S.ProMonat[3]}" />
+                        <DataGridTextColumn Header="Mai" Binding="{Binding S.ProMonat[4]}" />
+                        <DataGridTextColumn Header="Jun" Binding="{Binding S.ProMonat[5]}" />
+                        <DataGridTextColumn Header="Jul" Binding="{Binding S.ProMonat[6]}" />
+                        <DataGridTextColumn Header="Aug" Binding="{Binding S.ProMonat[7]}" />
+                        <DataGridTextColumn Header="Sep" Binding="{Binding S.ProMonat[8]}" />
+                        <DataGridTextColumn Header="Okt" Binding="{Binding S.ProMonat[9]}" />
+                        <DataGridTextColumn Header="Nov" Binding="{Binding S.ProMonat[10]}" />
+                        <DataGridTextColumn Header="Dez" Binding="{Binding S.ProMonat[11]}" />
+                        <DataGridTextColumn Header="Fr" Binding="{Binding S.Freitage}" />
+                        <DataGridTextColumn Header="Sa" Binding="{Binding S.Samstage}" />
+                        <DataGridTextColumn Header="So" Binding="{Binding S.Sonntage}" />
+                        <DataGridTextColumn Header="WE-Punkte" Binding="{Binding S.WochenendPunkte, StringFormat=0.0}" />
+                        <DataGridTextColumn Header="Wochenenden" Binding="{Binding S.Wochenenden}" />
+                        <DataGridTextColumn Header="Feiertage" Binding="{Binding S.Feiertage}" />
+                        <DataGridTextColumn Header="Je 100 % Pensum" Binding="{Binding S.VerhaeltnisZumPensum, StringFormat=0.00}" />
+                        <DataGridTextColumn Header="Abweichung" Binding="{Binding Abweichung}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Grafik">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="Dienste gesamt" Style="{StaticResource Abschnitt}" />
+                        <ItemsControl ItemsSource="{Binding DiensteBalken}" ItemTemplate="{StaticResource BalkenVorlage}" />
+                        <TextBlock Text="Wochenendpunkte (WE = Wochenenden, FT = Feiertage)" Style="{StaticResource Abschnitt}" Margin="0,16,0,6" />
+                        <ItemsControl ItemsSource="{Binding WochenendBalken}" ItemTemplate="{StaticResource BalkenVorlage}" />
+                        <TextBlock Text="Dienste im Verhältnis zum Pensum" Style="{StaticResource Abschnitt}" Margin="0,16,0,6" />
+                        <ItemsControl ItemsSource="{Binding PensumBalken}" ItemTemplate="{StaticResource BalkenVorlage}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

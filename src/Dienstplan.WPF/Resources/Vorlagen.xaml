@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Dienstplan.WPF.ViewModels;assembly=Dienstplan.Presentation"
+                    xmlns:v="clr-namespace:Dienstplan.WPF.Views">
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><v:DashboardView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:MonatsplanungViewModel}"><v:MonatsplanungView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:KalenderViewModel}"><v:KalenderView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PersonenViewModel}"><v:PersonenView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AbwesenheitenViewModel}"><v:AbwesenheitenView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:FeiertageViewModel}"><v:FeiertageView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:DienstsaldoViewModel}"><v:DienstsaldoView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:JahresstatistikViewModel}"><v:JahresstatistikView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ProtokollViewModel}"><v:ProtokollView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:EinstellungenViewModel}"><v:EinstellungenView /></DataTemplate>
+</ResourceDictionary>

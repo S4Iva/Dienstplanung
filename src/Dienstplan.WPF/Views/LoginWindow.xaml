@@ -1,0 +1,22 @@
+<Window x:Class="Dienstplan.WPF.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dienstplan – Anmeldung"
+        Width="430" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Icon="/Resources/Dienstplan.ico"
+        Background="{StaticResource Hintergrund}">
+    <StackPanel Margin="26">
+        <TextBlock Text="Dienstplan" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Primaer}" />
+        <TextBlock Text="Bitte melden Sie sich an." Margin="0,4,0,18" Foreground="#555" />
+        <TextBlock Text="Benutzername" Style="{StaticResource Feldname}" />
+        <TextBox Text="{Binding Benutzername, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Benutzername" />
+        <TextBlock Text="Passwort" Style="{StaticResource Feldname}" />
+        <PasswordBox x:Name="Passwort" Margin="0,0,0,8" AutomationProperties.Name="Passwort" />
+        <TextBlock Text="{Binding Meldung}" Style="{StaticResource FehlerText}" MinHeight="20" Margin="0,0,0,8" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Anmelden" Style="{StaticResource PrimaerButton}" IsDefault="True"
+                    Click="Anmelden" />
+            <Button Content="Beenden" IsCancel="True" Margin="0" Click="Beenden" />
+        </StackPanel>
+    </StackPanel>
+</Window>

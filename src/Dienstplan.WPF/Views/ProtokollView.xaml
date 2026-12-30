@@ -1,0 +1,36 @@
+<UserControl x:Class="Dienstplan.WPF.Views.ProtokollView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Dienstplan.WPF.ViewModels;assembly=Dienstplan.Presentation">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Änderungsprotokoll" Style="{StaticResource SeitenTitel}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Suche:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBox Width="300" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <ComboBox Width="180" ItemsSource="{x:Static vm:ProtokollViewModel.Aktionen}"
+                      DisplayMemberPath="Name" SelectedValuePath="Aktion" SelectedValue="{Binding AktionFilter}" Margin="0,0,8,0" />
+            <ComboBox Width="130" ItemsSource="{Binding Monate}" SelectedItem="{Binding MonatFilter}" Margin="0,0,8,0" />
+            <Button Content="Aktualisieren" Command="{Binding AktualisierenCommand}" />
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource Karte}" Margin="0,8,0,0"
+                Visibility="{Binding Ausgewaehlt, Converter={StaticResource NullZuSichtbarkeit}}">
+            <StackPanel>
+                <TextBlock Text="Details" Style="{StaticResource Abschnitt}" />
+                <TextBlock TextWrapping="Wrap"><Run Text="Begründung: " FontWeight="SemiBold" /><Run Text="{Binding Ausgewaehlt.Begruendung, Mode=OneWay}" /></TextBlock>
+                <TextBlock TextWrapping="Wrap" Style="{StaticResource WarnText}"><Run Text="Regelwarnungen: " FontWeight="SemiBold" /><Run Text="{Binding Ausgewaehlt.Regelwarnungen, Mode=OneWay}" /></TextBlock>
+                <TextBlock TextWrapping="Wrap"><Run Text="Bestätigte Ausnahmen: " FontWeight="SemiBold" /><Run Text="{Binding Ausgewaehlt.BestaetigteAusnahmen, Mode=OneWay}" /></TextBlock>
+            </StackPanel>
+        </Border>
+        <DataGrid ItemsSource="{Binding Eintraege}" SelectedItem="{Binding Ausgewaehlt}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Zeitpunkt" Binding="{Binding Datum, StringFormat=dd.MM.yyyy HH:mm}" />
+                <DataGridTextColumn Header="Aktion" Binding="{Binding AktionText}" />
+                <DataGridTextColumn Header="Dienst" Binding="{Binding DienstText}" />
+                <DataGridTextColumn Header="Alt" Binding="{Binding AltePerson}" />
+                <DataGridTextColumn Header="Neu" Binding="{Binding NeuePerson}" />
+                <DataGridTextColumn Header="Begründung" Binding="{Binding Begruendung}" Width="*" />
+                <DataGridTextColumn Header="Bestätigte Ausnahmen" Binding="{Binding BestaetigteAusnahmen}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

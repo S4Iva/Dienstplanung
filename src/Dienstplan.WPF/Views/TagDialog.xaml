@@ -1,0 +1,63 @@
+<Window x:Class="Dienstplan.WPF.Views.TagDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Titel}" Width="640" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" Icon="/Resources/Dienstplan.ico" ResizeMode="NoResize"
+        Background="{StaticResource Hintergrund}">
+    <StackPanel Margin="16">
+        <Border Background="{StaticResource FeiertagFarbe}" Padding="10,6" Margin="0,0,0,12">
+            <TextBlock Text="{Binding Titel}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+        </Border>
+
+        <TextBlock Text="{Binding Meldung}" Style="{StaticResource FehlerText}" Margin="0,0,0,8"
+                   Visibility="{Binding Meldung, Converter={StaticResource NullZuSichtbarkeit}}" />
+
+        <StackPanel Visibility="{Binding IstZuteilung, Converter={StaticResource BoolZuSichtbarkeit}}">
+            <TextBlock Style="{StaticResource Hinweis}" Margin="0,0,0,10"
+                       Text="Der Monat ist noch nicht geplant. Die Zuteilung wird bei der Monatsplanung übernommen, solange alle harten Regeln erfüllt sind. Gesperrte Personen sind ausgegraut; die Auswahl in einem Dienst aktualisiert die Sperren im anderen." />
+            <TextBlock Text="Gyn" Style="{StaticResource Feldname}" />
+            <ComboBox ItemsSource="{Binding GynKandidaten}" SelectedItem="{Binding GynAuswahl}" DisplayMemberPath="Text" AutomationProperties.Name="Gyn-Zuteilung">
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem"><Setter Property="IsEnabled" Value="{Binding Zulaessig}" /></Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+            <TextBlock Text="Geburtshilfe" Style="{StaticResource Feldname}" />
+            <ComboBox ItemsSource="{Binding GeburtshilfeKandidaten}" SelectedItem="{Binding GeburtshilfeAuswahl}" DisplayMemberPath="Text" AutomationProperties.Name="Geburtshilfe-Zuteilung">
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem"><Setter Property="IsEnabled" Value="{Binding Zulaessig}" /></Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+            <TextBlock Text="Sortiert nach: zulässig, wenigste weitere Feiertage dieses Jahr, wenigste Feiertage in den 2 Vorjahren (FT = Feiertagsdienst)." Style="{StaticResource Hinweis}" Margin="0,0,0,8" />
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding IstGeplant, Converter={StaticResource BoolZuSichtbarkeit}}">
+            <TextBlock Style="{StaticResource Hinweis}" Margin="0,0,0,10"
+                       Text="Dieser Tag ist geplant. Änderungen erfolgen mit vollständiger Regelprüfung und werden protokolliert." />
+            <WrapPanel Margin="0,0,0,8">
+                <TextBlock Width="190" VerticalAlignment="Center"><Run Text="Gyn: " /><Run Text="{Binding GynText, Mode=OneWay}" FontWeight="SemiBold" /></TextBlock>
+                <Button Content="Gyn ändern …" Command="{Binding GynDienstAendernCommand}" />
+                <Button Content="Ausfall melden …" Command="{Binding GynAusfallCommand}" AutomationProperties.Name="Gyn: Ausfall melden"
+                        IsEnabled="{Binding GynAusfallMoeglich}" />
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Width="190" VerticalAlignment="Center"><Run Text="Geburtshilfe: " /><Run Text="{Binding GeburtshilfeText, Mode=OneWay}" FontWeight="SemiBold" /></TextBlock>
+                <Button Content="Geburtshilfe ändern …" Command="{Binding GeburtshilfeDienstAendernCommand}" />
+                <Button Content="Ausfall melden …" Command="{Binding GeburtshilfeAusfallCommand}" AutomationProperties.Name="Geburtshilfe: Ausfall melden"
+                        IsEnabled="{Binding GeburtshilfeAusfallMoeglich}" />
+            </WrapPanel>
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding IstUngeplant, Converter={StaticResource BoolZuSichtbarkeit}}">
+            <TextBlock Style="{StaticResource Hinweis}" Margin="0,0,0,10">
+                <Run Text="Für " /><Run Text="{Binding MonatsText, Mode=OneWay}" /><Run Text=" gibt es noch keinen Plan. Dienste entstehen in der Monatsplanung." />
+            </TextBlock>
+            <Button Content="Zur Monatsplanung" Style="{StaticResource PrimaerButton}" HorizontalAlignment="Left" Command="{Binding MonatsplanungOeffnenCommand}" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Speichern" Style="{StaticResource PrimaerButton}" Command="{Binding SpeichernCommand}" IsDefault="True"
+                    Visibility="{Binding IstZuteilung, Converter={StaticResource BoolZuSichtbarkeit}}" />
+            <Button Content="Schließen" IsCancel="True" Margin="0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

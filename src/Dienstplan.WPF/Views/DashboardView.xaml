@@ -1,0 +1,166 @@
+<UserControl x:Class="Dienstplan.WPF.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Wurzel">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <Button DockPanel.Dock="Right" Content="Aktualisieren" Command="{Binding AktualisierenCommand}" VerticalAlignment="Top" />
+            <TextBlock Text="Dashboard" Style="{StaticResource SeitenTitel}" />
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- UI-002: Erste Schritte -->
+                <Border Style="{StaticResource Karte}" Background="#F3F8FD" Visibility="{Binding Daten.ErsteSchritteAnzeigen, Converter={StaticResource BoolZuSichtbarkeit}}">
+                    <StackPanel>
+                        <TextBlock Text="Erste Schritte / nächste Aufgaben" Style="{StaticResource Abschnitt}" Margin="0,0,0,4" />
+                        <ItemsControl ItemsSource="{Binding ErsteSchritte}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource LinkButton}" Margin="0,2" HorizontalAlignment="Left" AutomationProperties.Name="{Binding Anzeige}"
+                                            Command="{Binding DataContext.SchrittOeffnenCommand, ElementName=Wurzel}" CommandParameter="{Binding}">
+                                        <TextBlock Text="{Binding Anzeige}" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <Border Style="{StaticResource Karte}">
+                            <StackPanel>
+                                <Button Style="{StaticResource LinkButton}" Command="{Binding FolgemonatOeffnenCommand}" HorizontalAlignment="Left" Margin="0,0,0,6"
+                                        ToolTip="Zur Monatsplanung des nächsten Monats">
+                                    <TextBlock Text="{Binding Daten.FolgemonatText}" FontWeight="SemiBold" />
+                                </Button>
+                                <TextBlock Text="Die nächsten 14 Tage" Style="{StaticResource Abschnitt}" />
+                                <TextBlock Text="Für diesen Zeitraum gibt es noch keinen Plan." Style="{StaticResource Leerzustand}"
+                                           Visibility="{Binding NaechsteTage.Count, Converter={StaticResource AnzahlZuSichtbarkeitUmgekehrt}}" />
+                                <DataGrid ItemsSource="{Binding NaechsteTage}" AutomationProperties.Name="Die nächsten 14 Tage"
+                                          Visibility="{Binding NaechsteTage.Count, Converter={StaticResource AnzahlZuSichtbarkeit}}">
+                                    <DataGrid.RowStyle>
+                                        <Style TargetType="DataGridRow">
+                                            <Setter Property="Background" Value="{Binding Converter={StaticResource TagZuHintergrund}}" />
+                                        </Style>
+                                    </DataGrid.RowStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Datum" Binding="{Binding DatumText}" />
+                                        <DataGridTemplateColumn Header="Gyn" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{Binding Gyn, Converter={StaticResource DienstZuHintergrund}}" Padding="4,1" ToolTip="{Binding Gyn.Tooltip}">
+                                                        <TextBlock Text="{Binding Gyn.Anzeige}" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Header="Geburtshilfe" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{Binding Geburtshilfe, Converter={StaticResource DienstZuHintergrund}}" Padding="4,1" ToolTip="{Binding Geburtshilfe.Tooltip}">
+                                                        <TextBlock Text="{Binding Geburtshilfe.Anzeige}" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="Feiertag" Binding="{Binding FeiertagName}" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Karte}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Abschnitt}">
+                                    <Run Text="Planungswarnungen laufender und nächster Monat (" /><Run Text="{Binding Warnungen.Count, Mode=OneWay}" /><Run Text=")" />
+                                </TextBlock>
+                                <ItemsControl ItemsSource="{Binding Warnungen}" MaxHeight="260">
+                                    <ItemsControl.Template>
+                                        <ControlTemplate><ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter /></ScrollViewer></ControlTemplate>
+                                    </ItemsControl.Template>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding}" Style="{StaticResource WarnText}" Margin="0,1" /></DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <Border Style="{StaticResource Karte}">
+                            <StackPanel>
+                                <TextBlock Text="Fairness (Dienstsaldo)" Style="{StaticResource Abschnitt}" />
+                                <TextBlock Text="{Binding Fairness.Text}" TextWrapping="Wrap" ToolTip="{Binding Fairness.Erklaerung}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Fairness.Auffaellig}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource Warnung}" />
+                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding Fairness.Erklaerung}" Style="{StaticResource Hinweis}" Margin="0,4,0,4" />
+                                <Button Style="{StaticResource LinkButton}" Content="Details im Dienstsaldo" Command="{Binding DienstsaldoOeffnenCommand}" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Karte}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Abschnitt}">
+                                    <Run Text="Offene Dienste (" /><Run Text="{Binding OffeneDienste.Count, Mode=OneWay}" /><Run Text=")" />
+                                </TextBlock>
+                                <ItemsControl ItemsSource="{Binding OffeneDienste}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Margin="0,1" TextWrapping="Wrap">
+                                                <Run Text="{Binding Datum, StringFormat=ddd dd.MM.yyyy, Mode=OneWay}" FontWeight="SemiBold" />
+                                                <Run Text="{Binding TypText, Mode=OneWay}" />
+                                                <Run Text="–" /><Run Text="{Binding OffenGrund, Mode=OneWay}" Foreground="#595959" />
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Karte}">
+                            <StackPanel>
+                                <TextBlock Text="Abwesenheiten und Wünsche (nächste 30 Tage)" Style="{StaticResource Abschnitt}" />
+                                <ItemsControl ItemsSource="{Binding NaechsteAbwesenheiten}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Margin="0,1">
+                                                <Run Text="{Binding Kuerzel, Mode=OneWay}" FontWeight="SemiBold" />
+                                                <Run Text="{Binding TypText, Mode=OneWay}" />
+                                                <Run Text="{Binding Zeitraum, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Karte}">
+                            <StackPanel>
+                                <TextBlock Text="Wochenendverteilung" Style="{StaticResource Abschnitt}" />
+                                <DataGrid ItemsSource="{Binding Wochenendverteilung}" MaxHeight="260" AutomationProperties.Name="Wochenendverteilung">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Kürzel" Binding="{Binding Kuerzel}" />
+                                        <DataGridTextColumn Header="Pensum" Binding="{Binding PensumProzent, StringFormat={}{0} %}" />
+                                        <DataGridTextColumn Header="Punkte Monat" Binding="{Binding PunkteMonat, StringFormat=0.0}" ToolTipService.ToolTip="Wochenendpunkte: Fr 0,5 · Sa 1 · So 0,5" />
+                                        <DataGridTextColumn Header="Punkte Jahr" Binding="{Binding PunkteJahr, StringFormat=0.0}" />
+                                        <DataGridTextColumn Header="Wochenenden" Binding="{Binding WochenendenJahr}" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

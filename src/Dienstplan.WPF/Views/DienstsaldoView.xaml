@@ -1,0 +1,53 @@
+<UserControl x:Class="Dienstplan.WPF.Views.DienstsaldoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Dienstplan.WPF.ViewModels;assembly=Dienstplan.Presentation">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Dienstsaldo" Style="{StaticResource SeitenTitel}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <ComboBox Width="130" ItemsSource="{x:Static vm:MonatsplanungViewModel.Monate}" DisplayMemberPath="Name"
+                      SelectedValuePath="Nummer" SelectedValue="{Binding Monat}" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <ComboBox Width="80" ItemsSource="{x:Static vm:SeitenViewModel.Jahre}" SelectedItem="{Binding Jahr}" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <CheckBox Content="Ehemalige anzeigen" IsChecked="{Binding EhemaligeAnzeigen}" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button Content="Aktualisieren" Command="{Binding AktualisierenCommand}" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Mehrbedarf}" Style="{StaticResource WarnText}" Margin="0,0,0,4" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding NaechsteBevorzugt}" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <Border DockPanel.Dock="Top" Style="{StaticResource Karte}" Margin="0,0,0,8">
+            <TextBlock TextWrapping="Wrap" Foreground="#444">
+                Soll = zu verteilende Dienste × (Pensum × verfügbare Tage) / Summe aller Gewichte – ohne Rundung.
+                Maximum = abgerundet 4 × Pensum × verfügbare Tage / Tage im Monat. Saldo = Dienste − Soll.
+                Der Jahressaldo wird ohne Rücksetzung ins Folgejahr übertragen. Verglichen wird relativ zum Pensum (Sainte-Laguë):
+                wer im Verhältnis zu seinem Soll am weitesten zurückliegt, wird bevorzugt. Wer freitags arbeitet, arbeitet möglichst auch sonntags.
+                Urlaub, FZA, Fortbildung, Ausfall und Elternzeit mindern die verfügbaren Tage, Frei-Wünsche nicht.
+            </TextBlock>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource Karte}" Margin="0,8,0,0"
+                Visibility="{Binding Ausgewaehlt, Converter={StaticResource NullZuSichtbarkeit}}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Abschnitt}"><Run Text="Berechnung " /><Run Text="{Binding Ausgewaehlt.Kuerzel, Mode=OneWay}" /></TextBlock>
+                <TextBlock Text="{Binding Ausgewaehlt.Berechnung}" TextWrapping="Wrap" />
+                <TextBlock TextWrapping="Wrap"><Run Text="Abwesenheiten: " FontWeight="SemiBold" /><Run Text="{Binding Ausgewaehlt.Abwesenheiten, Mode=OneWay}" /></TextBlock>
+            </StackPanel>
+        </Border>
+        <DataGrid ItemsSource="{Binding Zeilen}" SelectedItem="{Binding Ausgewaehlt}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Kürzel" Binding="{Binding Kuerzel}" />
+                <DataGridTextColumn Header="Pensum" Binding="{Binding PensumProzent, StringFormat={}{0} %}" />
+                <DataGridTextColumn Header="Verfügbar" Binding="{Binding VerfuegbareTage}" />
+                <DataGridTextColumn Header="von Tagen" Binding="{Binding TageImMonat}" />
+                <DataGridTextColumn Header="Soll" Binding="{Binding Soll, StringFormat=0.0000}" />
+                <DataGridTextColumn Header="Maximum" Binding="{Binding Monatsmaximum}" />
+                <DataGridTextColumn Header="Dienste" Binding="{Binding Dienste}" />
+                <DataGridTextColumn Header="Monatssaldo" Binding="{Binding Monatssaldo, StringFormat=+0.0000;-0.0000;0}" />
+                <DataGridTextColumn Header="Übertrag Vorjahr" Binding="{Binding Uebertrag, StringFormat=+0.0000;-0.0000;0}" />
+                <DataGridTextColumn Header="Jahressaldo" Binding="{Binding Jahressaldo, StringFormat=+0.0000;-0.0000;0}" FontWeight="SemiBold" />
+                <DataGridTextColumn Header="Relativ (je 100 %)" Binding="{Binding RelativerSaldo, StringFormat=+0.00;-0.00;0}" />
+                <DataGridTextColumn Header="WE-Dienste" Binding="{Binding WochenendDienste}" />
+                <DataGridTextColumn Header="Feiertage" Binding="{Binding FeiertagsDienste}" />
+                <DataGridCheckBoxColumn Header="Festgeschrieben" Binding="{Binding Festgeschrieben}" />
+                <DataGridTextColumn Header="Abwesenheiten" Binding="{Binding Abwesenheiten}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

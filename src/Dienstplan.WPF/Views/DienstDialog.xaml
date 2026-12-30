@@ -1,0 +1,96 @@
+<Window x:Class="Dienstplan.WPF.Views.DienstDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Titel}" Width="760" Height="720" MinHeight="500"
+        WindowStartupLocation="CenterOwner" Icon="/Resources/Dienstplan.ico" ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource Hintergrund}">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Titel}" Style="{StaticResource Abschnitt}" FontSize="16" TextWrapping="Wrap" />
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Ohne Ersatz (OFFEN) speichern" Command="{Binding OhneErsatzSpeichernCommand}"
+                    Visibility="{Binding IstAusfall, Converter={StaticResource BoolZuSichtbarkeit}}"
+                    ToolTip="Den Dienst bewusst unbesetzt lassen; er erscheint als OFFEN im Plan." />
+            <Button Content="{Binding SpeichernText}" Style="{StaticResource PrimaerButton}" Command="{Binding SpeichernCommand}" IsDefault="True"
+                    ToolTip="Nur möglich, wenn keine harte Regel verletzt ist und Warnungen bestätigt sind." />
+            <Button Content="Abbrechen" IsCancel="True" Margin="0" />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="{Binding Kontext}" Style="{StaticResource WarnText}" FontWeight="SemiBold" Margin="0,0,0,8"
+                           Visibility="{Binding Kontext, Converter={StaticResource NullZuSichtbarkeit}}" />
+                <TextBlock Text="{Binding Meldung}" Style="{StaticResource FehlerText}" Margin="0,0,0,8"
+                           Visibility="{Binding Meldung, Converter={StaticResource NullZuSichtbarkeit}}" />
+
+                <Border Style="{StaticResource Karte}" Margin="0,0,0,12" Visibility="{Binding IstAusfall, Converter={StaticResource BoolZuSichtbarkeit}}">
+                    <StackPanel>
+                        <TextBlock Text="Ersatzvorschläge (regelkonform, nach Eignung sortiert)" Style="{StaticResource Abschnitt}" />
+                        <DataGrid ItemsSource="{Binding Ersatzvorschlaege}" AutomationProperties.Name="Ersatzvorschläge" SelectedItem="{Binding AusgewaehlterErsatz}" MaxHeight="180">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Rang" Binding="{Binding Rang}" />
+                                <DataGridTextColumn Header="Person" Binding="{Binding Kuerzel}" />
+                                <DataGridTextColumn Header="Belastung" Binding="{Binding BelastungText}"
+                                                    ToolTipService.ToolTip="„über Monatsmaximum“: Die Person hätte damit mehr Dienste als ihr Maximum (Mehrbedarf)." />
+                                <DataGridTextColumn Header="Warnungen" Binding="{Binding WarnungenText}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="Tauschvorschläge (Tausch nur nach Bestätigung)" Style="{StaticResource Abschnitt}" Margin="0,12,0,6" />
+                        <DataGrid ItemsSource="{Binding Tauschvorschlaege}" AutomationProperties.Name="Tauschvorschläge" SelectedItem="{Binding AusgewaehlterTausch}" MaxHeight="160">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Vorschlag" Binding="{Binding Beschreibung}" Width="2*" />
+                                <DataGridTextColumn Header="Warnungen" Binding="{Binding WarnungenText}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <Button Content="Ausgewählten Tausch durchführen …" Command="{Binding TauschenCommand}" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Neue Besetzung (gesperrte Personen sind ausgegraut, beste Eignung oben)" Style="{StaticResource Feldname}" />
+                <ComboBox ItemsSource="{Binding Personen}" SelectedItem="{Binding AusgewaehltePerson}" AutomationProperties.Name="Neue Besetzung"
+                          IsTextSearchEnabled="True" TextSearch.TextPath="Text">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="IsEnabled" Value="{Binding Zulaessig}" />
+                            <Setter Property="ToolTip" Value="{Binding Grund}" />
+                            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                </ComboBox>
+
+                <TextBlock Text="Begründung" Style="{StaticResource Feldname}" />
+                <TextBox Text="{Binding Begruendung, UpdateSourceTrigger=PropertyChanged}" MaxLength="500" AutomationProperties.Name="Begründung" />
+
+                <StackPanel Visibility="{Binding Harte.Count, Converter={StaticResource AnzahlZuSichtbarkeit}}">
+                    <TextBlock Text="Blockiert – harte Regel verletzt:" FontWeight="SemiBold" Foreground="{StaticResource Fehler}" />
+                    <ItemsControl ItemsSource="{Binding Harte}" Margin="8,2,0,8">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" Style="{StaticResource FehlerText}" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding Folgewochenende.Count, Converter={StaticResource AnzahlZuSichtbarkeit}}">
+                    <TextBlock Text="Folgewochenendregel (verbindlich):" FontWeight="SemiBold" Foreground="{StaticResource Fehler}" />
+                    <ItemsControl ItemsSource="{Binding Folgewochenende}" Margin="8,2,0,4">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" Style="{StaticResource FehlerText}" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <CheckBox IsChecked="{Binding WochenendAusnahmeBestaetigt}" Margin="8,0,0,8"
+                              Content="Ausnahme von der Folgewochenendregel ausdrücklich bestätigen (wird protokolliert)" />
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding Warnungen.Count, Converter={StaticResource AnzahlZuSichtbarkeit}}">
+                    <TextBlock Text="Warnungen (weiche Regeln):" FontWeight="SemiBold" Foreground="{StaticResource Warnung}" />
+                    <ItemsControl ItemsSource="{Binding Warnungen}" Margin="8,2,0,4">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" Style="{StaticResource WarnText}" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <CheckBox IsChecked="{Binding WarnungenBestaetigt}" Margin="8,0,0,8" Content="Warnungen gelesen – Änderung trotzdem durchführen" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

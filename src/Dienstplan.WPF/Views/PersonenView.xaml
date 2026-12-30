@@ -1,0 +1,75 @@
+<UserControl x:Class="Dienstplan.WPF.Views.PersonenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Personenverwaltung" Style="{StaticResource SeitenTitel}" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+            <DockPanel Margin="0,0,12,0">
+                <CheckBox DockPanel.Dock="Top" Content="Ehemalige anzeigen" IsChecked="{Binding EhemaligeAnzeigen}" />
+                <DataGrid ItemsSource="{Binding Personen}" SelectedItem="{Binding AusgewaehltePerson}">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Ehemalig}" Value="True">
+                                    <Setter Property="Foreground" Value="#595959" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kürzel" Binding="{Binding KuerzelText}" Width="*" />
+                        <DataGridTextColumn Header="Name" Binding="{Binding Person.Name}" />
+                        <DataGridTextColumn Header="Pensum" Binding="{Binding Person.PensumProzent, StringFormat={}{0} %}" />
+                        <DataGridTextColumn Header="Max. Dienste/Monat" Binding="{Binding Person.Monatsmaximum}" ToolTipService.ToolTip="bei voller Verfügbarkeit; Abwesenheiten senken den Wert" />
+                        <DataGridCheckBoxColumn Header="Gyn" Binding="{Binding Person.KannGyn}" />
+                        <DataGridCheckBoxColumn Header="Geburtshilfe" Binding="{Binding Person.KannGeburtshilfe}" />
+                        <DataGridCheckBoxColumn Header="Erfahren Gyn" Binding="{Binding Person.ErfahrenGyn}" />
+                        <DataGridCheckBoxColumn Header="Erfahren Geburtshilfe" Binding="{Binding Person.ErfahrenGeburtshilfe}" />
+                        <DataGridTextColumn Header="Eintritt" Binding="{Binding Person.Eintrittsdatum, StringFormat=dd.MM.yyyy}" />
+                        <DataGridTextColumn Header="Austritt" Binding="{Binding Person.Austrittsdatum, StringFormat=dd.MM.yyyy}" />
+                        <DataGridCheckBoxColumn Header="Aktiv" Binding="{Binding Person.Aktiv}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+
+            <Border Grid.Column="1" Style="{StaticResource Karte}" Margin="0" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="{Binding FormularTitel}" Style="{StaticResource Abschnitt}" />
+                    <TextBlock Text="Kürzel (eindeutig)" Style="{StaticResource Feldname}" />
+                    <TextBox Text="{Binding Kuerzel, UpdateSourceTrigger=PropertyChanged}" MaxLength="20" />
+                    <TextBlock Text="Pensum in %" Style="{StaticResource Feldname}" />
+                    <TextBox Text="{Binding PensumText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Pensum in Prozent" />
+                    <TextBlock Text="{Binding PensumFehler}" Style="{StaticResource FehlerText}" Visibility="{Binding PensumFehler, Converter={StaticResource NullZuSichtbarkeit}}" />
+                    <TextBlock Foreground="#666" Margin="0,-4,0,8">
+                        <Run Text="{Binding MonatsmaximumText, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Text="Qualifikation (mindestens eine)" Style="{StaticResource Feldname}" />
+                    <CheckBox Content="Gynäkologie (Gyn)" IsChecked="{Binding KannGyn}" />
+                    <CheckBox Content="Geburtshilfe" IsChecked="{Binding KannGeburtshilfe}" />
+                    <TextBlock Text="Erfahrung" Style="{StaticResource Feldname}" />
+                    <CheckBox Content="Erfahren in Gyn" IsChecked="{Binding ErfahrenGyn}" />
+                    <CheckBox Content="Erfahren in Geburtshilfe" IsChecked="{Binding ErfahrenGeburtshilfe}" />
+                    <TextBlock Text="Name (optional)" Style="{StaticResource Feldname}" />
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" AutomationProperties.Name="Name" />
+                    <TextBlock Text="Bemerkung (optional)" Style="{StaticResource Feldname}" />
+                    <TextBox Text="{Binding Bemerkung, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" AutomationProperties.Name="Bemerkung" />
+                    <TextBlock Text="Nur für die Dienstplanung. Bitte keine Gesundheits-, Krankheits- oder privaten Angaben eintragen." Style="{StaticResource WarnText}" Margin="0,0,0,8" />
+                    <TextBlock Text="Eintrittsdatum (leer = schon länger beschäftigt)" Style="{StaticResource Feldname}" TextWrapping="Wrap" />
+                    <DatePicker SelectedDate="{Binding Eintrittsdatum}" />
+                    <TextBlock Text="Austrittsdatum (optional)" Style="{StaticResource Feldname}" />
+                    <DatePicker SelectedDate="{Binding Austrittsdatum}" />
+                    <CheckBox Content="Aktiv" IsChecked="{Binding Aktiv}" />
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="Speichern" Style="{StaticResource PrimaerButton}" Command="{Binding SpeichernCommand}" IsDefault="True" Margin="0,0,8,8" />
+                        <Button Content="Neu" Command="{Binding NeuCommand}" Margin="0,0,8,8" />
+                        <Button Content="Löschen" Command="{Binding LoeschenCommand}" Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

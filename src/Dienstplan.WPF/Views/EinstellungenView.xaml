@@ -1,0 +1,100 @@
+<UserControl x:Class="Dienstplan.WPF.Views.EinstellungenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Dienstplan.WPF.ViewModels;assembly=Dienstplan.Presentation">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Einstellungen" Style="{StaticResource SeitenTitel}" />
+            <Border Style="{StaticResource Karte}">
+                <StackPanel>
+                    <TextBlock Text="Datenbank" Style="{StaticResource Abschnitt}" />
+                    <TextBlock Text="Speicherort" Style="{StaticResource Feldname}" />
+                    <TextBox Text="{Binding DatenbankPfad, Mode=OneWay}" IsReadOnly="True" />
+                    <TextBlock Text="Sicherungsverzeichnis (beim Start wird automatisch gesichert, die letzten 20 Sicherungen bleiben erhalten)" Style="{StaticResource Feldname}" TextWrapping="Wrap" />
+                    <TextBox Text="{Binding SicherungsVerzeichnis, Mode=OneWay}" IsReadOnly="True" />
+                    <TextBlock Text="Fehlerprotokoll" Style="{StaticResource Feldname}" />
+                    <TextBox Text="{Binding FehlerprotokollPfad, Mode=OneWay}" IsReadOnly="True" />
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button Content="Jetzt sichern" Style="{StaticResource PrimaerButton}" Command="{Binding SichernCommand}" Margin="0,0,8,8" />
+                        <Button Content="Sichern unter …" Command="{Binding SichernUnterCommand}" Margin="0,0,8,8" />
+                        <Button Content="Wiederherstellen …" Command="{Binding WiederherstellenCommand}" Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Karte}">
+                <StackPanel>
+                    <TextBlock Text="Vorhandene Sicherungen" Style="{StaticResource Abschnitt}" />
+                    <ListBox ItemsSource="{Binding Sicherungen}" SelectedItem="{Binding AusgewaehlteSicherung}" Height="200" />
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="Ausgewählte Sicherung wiederherstellen" Command="{Binding WiederherstellenCommand}" />
+                        <Button Content="Andere Datei wiederherstellen …" Command="{Binding WiederherstellenDateiCommand}" Margin="8,0,0,0" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Karte}">
+                <StackPanel>
+                    <TextBlock Text="Eigenes Passwort ändern" Style="{StaticResource Abschnitt}" />
+                    <TextBlock Text="Angemeldet als" Style="{StaticResource Feldname}" />
+                    <TextBlock Text="{Binding AngemeldetAls}" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <TextBlock Text="Neues Passwort (mindestens 8 Zeichen)" Style="{StaticResource Feldname}" />
+                    <PasswordBox x:Name="EigenesPasswortBox" PasswordChanged="EigenesPasswortGeaendert" AutomationProperties.Name="Neues eigenes Passwort">
+                        <PasswordBox.ToolTip>
+                            <ToolTip Content="Mindestens 8 Zeichen." />
+                        </PasswordBox.ToolTip>
+                    </PasswordBox>
+                    <TextBlock Text="Neues Passwort wiederholen" Style="{StaticResource Feldname}" />
+                    <PasswordBox x:Name="EigenesPasswortWiederholtBox" PasswordChanged="EigenesPasswortWiederholtGeaendert" AutomationProperties.Name="Neues eigenes Passwort wiederholen" />
+                    <Button Content="Eigenes Passwort ändern" Command="{Binding EigenesPasswortAendernCommand}" HorizontalAlignment="Left" Margin="0,4,0,8" />
+                    <Button Content="Abmelden" Command="{Binding AbmeldenCommand}" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Karte}" Visibility="{Binding IstAdmin, Converter={StaticResource BoolZuSichtbarkeit}}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Width="290" Margin="12,0,0,0">
+                        <TextBlock Text="{Binding BenutzerFormularTitel}" Style="{StaticResource Abschnitt}" />
+                        <TextBlock Text="Benutzername" Style="{StaticResource Feldname}" />
+                        <TextBox Text="{Binding Benutzername, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" />
+                        <TextBlock Text="Rolle" Style="{StaticResource Feldname}" />
+                        <ComboBox ItemsSource="{x:Static vm:EinstellungenViewModel.Rollen}" DisplayMemberPath="Name"
+                                  SelectedValuePath="Rolle" SelectedValue="{Binding BenutzerRolle}" />
+                        <CheckBox Content="Aktiv" IsChecked="{Binding BenutzerAktiv}" />
+                        <TextBlock Text="Passwort (mindestens 8 Zeichen; leer = unverändert)" Style="{StaticResource Feldname}" TextWrapping="Wrap" />
+                        <PasswordBox x:Name="BenutzerPasswortBox" PasswordChanged="BenutzerPasswortGeaendert" />
+                        <TextBlock Text="Passwort wiederholen" Style="{StaticResource Feldname}" />
+                        <PasswordBox x:Name="BenutzerPasswortWiederholtBox" PasswordChanged="BenutzerPasswortWiederholtGeaendert" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Content="Speichern" Style="{StaticResource PrimaerButton}" Command="{Binding BenutzerSpeichernCommand}" />
+                            <Button Content="Neu" Command="{Binding NeuerBenutzerCommand}" />
+                            <Button Content="Löschen" Command="{Binding BenutzerLoeschenCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Benutzer}" SelectedItem="{Binding AusgewaehlterBenutzer}" Height="320">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Benutzername" Binding="{Binding Benutzername}" />
+                            <DataGridTextColumn Header="Rolle" Binding="{Binding Rolle}" />
+                            <DataGridCheckBoxColumn Header="Aktiv" Binding="{Binding Aktiv}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Karte}">
+                <StackPanel>
+                    <TextBlock Text="Planungsregeln (fest)" Style="{StaticResource Abschnitt}" />
+                    <TextBlock TextWrapping="Wrap" LineHeight="20">
+                        • Pro Tag genau ein Gyn- und ein Geburtshilfe-Dienst; unbesetzbar = OFFEN.<LineBreak />
+                        • Monatsmaximum = 4 × Pensum × verfügbare Tage / Tage im Monat, abgerundet (weiche Grenze).<LineBreak />
+                        • Dienstsaldo: Soll anteilig nach Pensum × verfügbaren Tagen; niedrigster relativer Saldo wird bevorzugt, auch bei Überbesetzung.<LineBreak />
+                        • Erfahrungsstatus je Fachbereich als „erfahren“ gesetzt; nie zwei Unerfahrene am selben Tag.<LineBreak />
+                        • Mindestens ein dienstfreier Kalendertag zwischen zwei Diensten. Mindestens eine erfahrene Person am Tag.<LineBreak />
+                        • Keine zwei Dienste am selben Tag und keine drei Dienste im 2-Tage-Takt (z. B. Mo–Mi–Fr), sofern eine Alternative möglich ist.<LineBreak />
+                        • Wochenende Fr 0,5 / Sa 1 / So 0,5 Punkte; Kontingent 3 Punkte bei vier Diensten, unabhängig vom Pensum.<LineBreak />
+                        • Wer freitags arbeitet, arbeitet möglichst auch sonntags. Das folgende Wochenende bleibt nach einem Wochenenddienst vollständig frei.<LineBreak />
+                        • Urlaub, Ausfall, FZA, Fortbildung und Elternzeit sperren die Person. Frei-Wünsche haben keinen Einfluss auf das Soll; Dienstwünsche werden bevorzugt.<LineBreak />
+                        • Feiertage werden zu Jahresbeginn aus den letzten 2 Jahren fair verteilt und können manuell im Kalender oder auf der Feiertagsseite zugeteilt werden.
+                    </TextBlock>
+                    <TextBlock Margin="0,8,0,0" Foreground="#666"><Run Text="Version " /><Run Text="{Binding Version, Mode=OneWay}" /></TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
