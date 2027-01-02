@@ -1,5 +1,6 @@
 using Dienstplan.Domain.Entities;
 using Dienstplan.Domain.Enums;
+using Dienstplan.Planning.Fairness;
 using Dienstplan.Planning.Planner;
 using Dienstplan.Planning.Randomization;
 using Dienstplan.Planning.Rules;
@@ -32,7 +33,7 @@ public static class ErsatzFinder
 
         return suche.Kandidaten
             .Where(k => HarteRegeln.PruefeErfahrung(k.Person, slot.Typ, partner) is null)
-            .Select((k, i) => new ErsatzVorschlag(k.Person, i + 1, WeicheRegeln.Pruefe(probe, k.Person, slot), k.MaximumErreicht))
+            .Select((k, i) => new ErsatzVorschlag(k.Person, i + 1, WeicheRegeln.Pruefe(probe, k.Person, slot), k.MaximumErreicht && !SaldoRechner.ZusatzdienstFrei(probe, k.Person, slot.Datum)))
             .ToList();
     }
 

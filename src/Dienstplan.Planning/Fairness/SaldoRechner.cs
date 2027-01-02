@@ -37,6 +37,26 @@ public static class SaldoRechner
     public static int Monatsmaximum(PlanungsKontext ctx, Person p, int jahr, int monat) =>
         SollRegel.Monatsmaximum(Grundsoll(ctx, p, jahr, monat));
 
+    /// <summary>Dienste über dem Monatsmaximum, die pro Person und Quartal ohne Warnung erlaubt sind.</summary>
+    public const int FreieZusatzdiensteProQuartal = 1;
+
+    /// <summary>Summe der Dienste über dem jeweiligen Monatsmaximum im Quartal von <paramref name="datum"/>, optional mit zusätzlichen Diensten in dessen Monat.</summary>
+    public static int UeberMaximumImQuartal(PlanungsKontext ctx, Person p, DateOnly datum, int zusaetzlich = 0)
+    {
+        var ersterMonat = (datum.Month - 1) / 3 * 3 + 1;
+        var summe = 0;
+        for (var m = ersterMonat; m < ersterMonat + 3; m++)
+        {
+            var dienste = Belastung.DiensteImMonat(ctx, p.Id, datum.Year, m) + (m == datum.Month ? zusaetzlich : 0);
+            summe += Math.Max(0, dienste - Monatsmaximum(ctx, p, datum.Year, m));
+        }
+        return summe;
+    }
+
+    /// <summary>Ein zusätzlicher Dienst am <paramref name="datum"/> bleibt im freien Quartalskontingent (keine Maximum-Warnung).</summary>
+    public static bool ZusatzdienstFrei(PlanungsKontext ctx, Person p, DateOnly datum) =>
+        UeberMaximumImQuartal(ctx, p, datum, zusaetzlich: 1) <= FreieZusatzdiensteProQuartal;
+
     /// <summary>Deaktivierte Personen werden nicht eingeplant und tragen daher kein Soll.</summary>
     public static decimal Gewicht(PlanungsKontext ctx, Person p, int jahr, int monat) =>
         p.Aktiv ? SollRegel.Gewicht(p.PensumProzent, VerfuegbareTage(ctx, p, jahr, monat)) : 0m;

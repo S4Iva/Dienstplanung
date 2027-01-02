@@ -27,7 +27,7 @@
 
 7. Beschäftigungszeitraum (Eintritt/Austritt), Sabbatical/Elternzeit sperren – §26
 
-**Weich – Kandidatenreihenfolge (`KandidatenVergleicher`):** Frei-Wunsch vermeiden > keine Dreierfolge im 2-Tage-Takt (§30) > unter Monatsmaximum > Sonntag-Kopplung > Dienstwunsch > Freitag mit möglichem Block > WE-Kontingent > Stufe relativer Saldo (0,5 VZ-Dienste) > WE-Punkte Monat > WE-Punkte Jahr/Pensum > Anzahl WE > Feiertage Jahr > Sainte-Laguë `(D+0,5)/S` > Zufall.
+**Weich – Kandidatenreihenfolge (`KandidatenVergleicher`):** Frei-Wunsch vermeiden > keine Dreierfolge im 2-Tage-Takt (§30) > unter Monatsmaximum > Sonntag-Kopplung > Solldienste je zur Hälfte Gyn/Geburtshilfe (nur bei beiden Qualifikationen, bis zum Maximum; danach typunabhängig) > Dienstwunsch > Freitag mit möglichem Block > WE-Kontingent > Stufe relativer Saldo (0,5 VZ-Dienste) > WE-Punkte Monat > WE-Punkte Jahr/Pensum > Anzahl WE > Feiertage Jahr > Sainte-Laguë `(D+0,5)/S` > Zufall.
 Überbesetzung (alle am Max.): Kopplung > Sainte-Laguë > Zufall – §26.4 (ersetzt §8.2 Nr. 5). Paarbildung am Sonntag maximiert erhaltene Kopplungen (`WaehlePaar`).
 
 **Saldo (§26):** Grundsoll `4×Pensum/100×verf/Tage` → Max. = floor. Saldo-Soll = `2×Tage × Pensum×verf / Σ(Pensum×verf)`. Saldo = Dienste − Soll, kumuliert ohne Jahresrücksetzung; Freigabe schreibt `MonatsSaldo` fest. Vortrag = `SaldoStand(Soll, Dienste)` (kumuliert, für Sainte-Laguë nötig). Relativer Saldo = Saldo ÷ Pensumfaktor.
@@ -108,6 +108,8 @@ Tests → Domain, Planning, Application, Infrastructure
 | E30 | BW-Feiertage nur automatisch für Jahre ohne Einträge | Manuelle Löschungen/Anpassungen nicht überschreiben |
 | E32 | PO-Entscheide zum UI-Prüfbericht → §31 (Generieren nur vor Monatsbeginn, Ausfall-Dialog bei Abwesenheit, Erfahrung als Häkchen, Name/Bemerkung, Ausblenden + Löschfristen 1 J. Person / 2 J. Plandaten) | 30.12.2026 |
 | E33 | Löschfristen-Konflikte: Saldo-Übertrag vor Löschung, Personen mit Restdiensten anonymisieren, Feiertags-Rückblick 2 J. | Saldo ohne Rücksetzung + FK-Konsistenz + Datenminimierung |
+| E34 | Solldienste (bis Monatsmaximum) je zur Hälfte Gyn/Geburtshilfe, weich, vor Dienstwunsch und Saldo; Dienste darüber typunabhängig | Nutzerentscheid 02.01.2027; Saldo-Spannweite kann um 1 Dienst einer Teilzeitkraft steigen |
+| E35 | Pro Person und Quartal 1 Dienst über dem Monatsmaximum ohne Warnung/Überbesetzt-Markierung (Summe der Überschreitungen je Monat im Kalenderquartal); Kandidatenreihenfolge unverändert | Nutzerentscheid 02.01.2027; Bevorzugung freier Zusatzdienste verschlechterte Saldo-Fairness (Spannweite 4,0) |
 | E31 | „Keine 3 Dienste in Folge“ = 2-Tage-Takt, weich, vor Monatsmaximum; Fr/So-Block prüft Dreierfolge mit | Nutzerentscheid 29.12.2026 |
 
 ## Offene Fragen (Annahmen umgesetzt, fachlich bestätigen)

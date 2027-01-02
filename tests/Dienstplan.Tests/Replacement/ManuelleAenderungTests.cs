@@ -43,7 +43,9 @@ public class ManuelleAenderungTests
     [Fact]
     public void T38_WeicheRegelverstoesseErzeugenWarnungen()
     {
-        var bisher = new[] { 1, 3, 5, 7 }.Select(t => new DienstEintrag(D(2027, 3, t), Diensttyp.Gyn, 1));
+        // 4 Dienste im März (Maximum) und bereits ein Zusatzdienst im Januar (5 Dienste) – das Quartalskontingent ist verbraucht.
+        var bisher = new[] { 1, 3, 5, 7 }.Select(t => new DienstEintrag(D(2027, 3, t), Diensttyp.Gyn, 1))
+            .Concat(new[] { 1, 4, 7, 10, 13 }.Select(t => new DienstEintrag(D(2027, 1, t), Diensttyp.Gyn, 1)));
         var ctx = PlanungsKontext.Erstelle([P(1), P(2)], [Abw(1, D(2027, 3, 22), AbwesenheitsTyp.FreiWunsch)], dienste: bisher);
         var ergebnis = AenderungsValidator.Validiere(ctx, new(D(2027, 3, 22), Diensttyp.Gyn), 1);
 

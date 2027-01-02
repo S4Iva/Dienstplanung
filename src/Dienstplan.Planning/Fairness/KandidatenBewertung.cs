@@ -13,6 +13,7 @@ public sealed record KandidatenBewertung(
     bool FreiWunsch,
     bool DreiInFolge,
     bool MaximumErreicht,
+    bool TypAnteilErreicht,
     bool Dienstwunsch,
     bool Gekoppelt,
     bool BlockMoeglich,
@@ -43,6 +44,7 @@ public sealed record KandidatenBewertung(
             FreiWunsch: ctx.HatAbwesenheit(p.Id, d, AbwesenheitsTyp.FreiWunsch),
             DreiInFolge: Rules.DreiInFolge.Verletzt(ctx, p.Id, d),
             MaximumErreicht: monat >= maximum,
+            TypAnteilErreicht: PruefeTypAnteil(ctx, p, slot, monat, maximum),
             Dienstwunsch: ctx.HatAbwesenheit(p.Id, d, AbwesenheitsTyp.Dienstwunsch),
             Gekoppelt: FreitagSonntag.IstGekoppelt(ctx, p.Id, d),
             BlockMoeglich: d.DayOfWeek == DayOfWeek.Friday && monat + 2 <= maximum && FreitagSonntag.SonntagMoeglich(ctx, p, d),
@@ -55,6 +57,18 @@ public sealed record KandidatenBewertung(
             WochenendenJahr: istWe ? Belastung.GearbeiteteWochenendenImJahr(ctx, p.Id, d.Year) : 0,
             FeiertageJahr: ctx.IstFeiertag(d) ? Belastung.FeiertagsdiensteImJahr(ctx, p.Id, d.Year) : 0,
             Zufall: zufall.Next(int.MaxValue));
+    }
+
+    /// <summary>
+    /// Die Solldienste (bis zum Monatsmaximum) sollen bei Personen mit beiden Qualifikationen je zur Hälfte
+    /// Gyn und Geburtshilfe sein (bei 4 Diensten: 2 + 2). Dienste darüber hinaus sind typunabhängig.
+    /// </summary>
+    public static bool PruefeTypAnteil(PlanungsKontext ctx, Person p, DienstSlot slot, int diensteImMonat, int maximum)
+    {
+        if (!p.KannGyn || !p.KannGeburtshilfe || diensteImMonat >= maximum)
+            return false;
+        var anteil = (maximum + 1) / 2;
+        return Belastung.DiensteImMonat(ctx, p.Id, slot.Datum.Year, slot.Datum.Month, slot.Typ) >= anteil;
     }
 }
 
@@ -90,7 +104,7 @@ public static class FreitagSonntag
 /// <summary>
 /// Reihenfolge der Kandidaten (nach Prüfung aller harten Regeln):
 /// 1. Frei-Wunsch nur ohne Alternative, 1a. keine drei Dienste im 2-Tage-Takt (§30), 2. zuerst alle bis zu ihrem Monatsmaximum,
-/// 3. Sonntag nach eigenem Freitag (Kopplung), 4. Dienstwunsch, 5. Freitag mit möglichem Sonntag (Block),
+/// 3. Sonntag nach eigenem Freitag (Kopplung), 3a. Solldienste je zur Hälfte Gyn/Geburtshilfe, 4. Dienstwunsch, 5. Freitag mit möglichem Sonntag (Block),
 /// 6. Wochenendkontingent, 7. relativer Saldo (Stufe 0,5 Vollzeit-Dienste), 8. Wochenend-, 9. Feiertagsbelastung,
 /// 10. Sainte-Laguë-Priorität, 11. Zufall.
 /// Überbesetzung (alle am Maximum): Kopplung, Sainte-Laguë-Priorität, Zufall.
@@ -117,6 +131,7 @@ public sealed class KandidatenVergleicher : IComparer<KandidatenBewertung>
             return x.Zufall.CompareTo(y.Zufall);
         }
 
+        if ((c = x.TypAnteilErreicht.CompareTo(y.TypAnteilErreicht)) != 0) return c;
         if ((c = y.Dienstwunsch.CompareTo(x.Dienstwunsch)) != 0) return c;
         if ((c = y.BlockMoeglich.CompareTo(x.BlockMoeglich)) != 0) return c;
         if ((c = x.KontingentUeberschritten.CompareTo(y.KontingentUeberschritten)) != 0) return c;

@@ -164,9 +164,11 @@ public sealed class MonatsPlaner
             return;
         }
 
+        // Erster Dienst über dem Maximum im Quartal ist frei (vor dem Setzen prüfen).
+        var ueberMaximum = wahl.MaximumErreicht && !SaldoRechner.ZusatzdienstFrei(ctx, wahl.Person, slot.Datum);
         ctx.Setze(slot, wahl.Person.Id);
-        ergebnis.Add(new(slot.Datum, slot.Typ, wahl.Person.Id, DienstStatus.Besetzt, null, Fixiert: false, Ueberbesetzt: wahl.MaximumErreicht));
-        if (wahl.MaximumErreicht)
+        ergebnis.Add(new(slot.Datum, slot.Typ, wahl.Person.Id, DienstStatus.Besetzt, null, Fixiert: false, Ueberbesetzt: ueberMaximum));
+        if (ueberMaximum)
             hinweise.Add($"{slot.Datum:dd.MM.yyyy} {Anzeige.Typ(slot.Typ)}: {wahl.Person.Kuerzel} über Monatsmaximum eingeplant (Mehrbedarf, fair verteilt).");
         if (wahl.DreiInFolge)
             hinweise.Add($"{slot.Datum:dd.MM.yyyy} {Anzeige.Typ(slot.Typ)}: {wahl.Person.Kuerzel} hat drei Dienste im 2-Tage-Takt – keine Alternative.");

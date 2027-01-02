@@ -13,9 +13,10 @@ public class TexteUndHinweiseTests
     public void UI031_MonatsmaximumMitEinemDienstInEinzahl()
     {
         var p = P(1, pensum: 10);
-        var ctx = PlanungsKontext.Erstelle([p]);
+        // Der freie Zusatzdienst des Quartals ist im Januar bereits genutzt.
+        var ctx = PlanungsKontext.Erstelle([p], dienste: [new DienstEintrag(D(2027, 1, 5), Diensttyp.Gyn, 1)]);
         var w = WeicheRegeln.Pruefe(ctx, p, new DienstSlot(D(2027, 3, 1), Diensttyp.Gyn));
-        Assert.Contains(w, v => v.Meldung.EndsWith("mit 1 Dienst überschritten."));
+        Assert.Contains(w, v => v.Meldung.Contains("mit 1 Dienst überschritten"));
         Assert.Equal("2 Diensten", WeicheRegeln.DiensteText(2));
     }
 

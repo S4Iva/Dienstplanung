@@ -30,7 +30,23 @@ WIN_LOCAL=$(cmd.exe /c "echo %LOCALAPPDATA%" 2>/dev/null | tr -d '\r')
 ZIEL_WIN="$WIN_LOCAL\\Programs\\Dienstplan"
 ZIEL=$(wslpath "$ZIEL_WIN")
 mkdir -p "$ZIEL"
-cp -ru artifacts/publish/win-x64/. "$ZIEL/"
+
+# Dateien, die bereits von einer laufenden Dienstplan-Instanz verwendet werden,
+# koennen unter WSL nicht ersetzt werden. PowerShell beendet alle Instanzen
+# gezielt und wartet, bis Windows die Dateien freigegeben hat.
+echo "Beende laufende Dienstplan-Instanz ..."
+powershell.exe -NoProfile -Command '$p=Get-Process -Name Dienstplan -ErrorAction SilentlyContinue; if($p){$p|Stop-Process -Force}; Start-Sleep -Seconds 5' >/dev/null 2>&1
+
+QUELLE_WIN=$(wslpath -w "$PWD/artifacts/publish/win-x64")
+set +e
+cmd.exe /d /c robocopy "$QUELLE_WIN" "$ZIEL_WIN" /E /R:2 /W:1 /NP /NFL /NDL >/dev/null 2>&1
+status=$?
+set -e
+# robocopy verwendet 0-7 als erfolgreiche Statuscodes.
+if [[ $status -gt 7 ]]; then
+    echo "Fehler beim Kopieren nach $ZIEL_WIN (robocopy-Status $status)" >&2
+    exit $status
+fi
 echo "Installiert nach: $ZIEL_WIN"
 
 [[ "${1:-}" == "--bauen" ]] && exit 0

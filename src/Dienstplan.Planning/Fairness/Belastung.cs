@@ -1,3 +1,4 @@
+using Dienstplan.Domain.Enums;
 using Dienstplan.Domain.Rules;
 using Dienstplan.Planning.Planner;
 
@@ -8,6 +9,9 @@ public static class Belastung
 {
     public static int DiensteImMonat(PlanungsKontext ctx, int personId, int jahr, int monat) =>
         ctx.DienstTage(personId).Count(d => d.Year == jahr && d.Month == monat);
+
+    public static int DiensteImMonat(PlanungsKontext ctx, int personId, int jahr, int monat, Diensttyp typ) =>
+        ctx.DienstTage(personId).Count(d => d.Year == jahr && d.Month == monat && ctx.PersonAm(d, typ) == personId);
 
     public static int DiensteImJahr(PlanungsKontext ctx, int personId, int jahr) =>
         ctx.DienstTage(personId).Count(d => d.Year == jahr);

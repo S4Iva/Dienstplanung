@@ -20,9 +20,9 @@ public static class WeicheRegeln
 
         var monatsDienste = Belastung.DiensteImMonat(ctx, person.Id, d.Year, d.Month);
         var maximum = SaldoRechner.Monatsmaximum(ctx, person, d.Year, d.Month);
-        if (monatsDienste + 1 > maximum)
+        if (monatsDienste + 1 > maximum && !SaldoRechner.ZusatzdienstFrei(ctx, person, d))
             v.Add(new(RegelCode.Monatsmaximum, RegelSchwere.Weich,
-                $"{person.Kuerzel}: Monatsmaximum ({maximum}) wird mit {DiensteText(monatsDienste + 1)} überschritten."));
+                $"{person.Kuerzel}: Monatsmaximum ({maximum}) wird mit {DiensteText(monatsDienste + 1)} überschritten (freier Zusatzdienst des Quartals bereits genutzt)."));
 
         if (DreiInFolge.Verletzt(ctx, person.Id, d))
             v.Add(new(RegelCode.DreiInFolge, RegelSchwere.Weich,

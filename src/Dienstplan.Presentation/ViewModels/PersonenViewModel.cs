@@ -35,7 +35,7 @@ public partial class PersonenViewModel(PersonService service, DienstplanService 
     [ObservableProperty] private string _kuerzel = string.Empty;
     [ObservableProperty] private string? _name;
     [ObservableProperty] private string? _bemerkung;
-    [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(SpeichernCommand))] private string _pensumText = "100";
+    [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(SpeichernCommand))] private string _pensumText = "120";
     [ObservableProperty] private string? _pensumFehler;
     [ObservableProperty] private bool _kannGyn = true;
     [ObservableProperty] private bool _kannGeburtshilfe = true;

@@ -7,6 +7,7 @@ public class Person
 {
     public const int MaxLaengeName = 100;
     public const int MaxLaengeBemerkung = 200;
+    public const int MaxPensumProzent = 125;
 
     /// <summary>§31.3: Kürzel-Präfix anonymisierter ehemaliger Personen.</summary>
     public const string AnonymPraefix = "Ehemalig-";
@@ -100,8 +101,8 @@ public class Person
             fehler.Add("Das Kürzel darf nicht leer sein.");
         if (!KannGyn && !KannGeburtshilfe)
             fehler.Add("Mindestens eine Qualifikation (Gyn oder Geburtshilfe) muss vorhanden sein.");
-        if (PensumProzent is < 1 or > 100)
-            fehler.Add("Das Pensum muss zwischen 1 und 100 Prozent liegen.");
+        if (PensumProzent is < 1 or > MaxPensumProzent)
+            fehler.Add($"Das Pensum muss zwischen 1 und {MaxPensumProzent} Prozent liegen.");
         if (!KannMontags && !KannDienstags && !KannMittwochs && !KannDonnerstags && !KannFreitags && !KannSamstags && !KannSonntags)
             fehler.Add("Mindestens ein Wochentag muss für Einsätze ausgewählt sein.");
         if (Name is { Length: > MaxLaengeName })
